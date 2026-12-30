@@ -1,0 +1,38 @@
+name: Something is wrong
+description: It crashed, looks broken, or does not do what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Screenshots and screen recordings help a lot for anything about the body or the scene.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+      placeholder: |
+        1. Open the app
+        2. Double-click the floor
+        3. ...
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: >
+        Run `specter report` and drag the text file in here. Your keys are taken out, but the logs
+        can quote your conversations, so read it first and delete what you want to keep private.
+    validations:
+      required: true
+  - type: dropdown
+    id: motion
+    attributes:
+      label: Body motion
+      options: [Built-in, ARDY, I am not sure]
+  - type: input
+    id: headset
+    attributes:
+      label: Headset, if you used one
+      placeholder: Quest 3, Meta Quest Browser

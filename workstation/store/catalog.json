@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "note": "The store lists what ships with this repository today. Community listings are not open yet: to share an environment or agent, open a pull request that adds it under environments/ or shells/ and an entry here (see docs/store.md).",
+  "items": [
+    {
+      "slug": "bistro",
+      "kind": "environment",
+      "category": "Environments",
+      "name": "Bistro · Street corner",
+      "description": "A European street corner and café at dusk. Amazon Lumberyard Bistro (ORCA), CC BY 4.0, trimmed for the browser.",
+      "publisher": "community",
+      "price": "Free",
+      "installPath": "environments/bistro",
+      "icon": "env",
+      "thumbnail": "/environments/bistro/thumbnail.jpg"
+    },
+    {
+      "slug": "studio-office",
+      "kind": "environment",
+      "category": "Environments",
+      "name": "Studio office",
+      "description": "An office for four on a high floor at night. Agents work on the monitors on the desk. By Arun Babu, CC BY 4.0, modified.",
+      "publisher": "community",
+      "price": "Free",
+      "installPath": "environments/studio-office",
+      "icon": "env",
+      "thumbnail": "/environments/studio-office/thumbnail.jpg"
+    },
+    {
+      "slug": "sump09",
+      "kind": "environment",
+      "category": "Environments",
+      "name": "Sump 09 · Bypass Exchange",
+      "description": "A municipal pumping station with a limb repair shop on one side. 14 × 15 m, 40 named prop anchors.",
+      "publisher": "team",
+      "price": "Free",
+      "installPath": "environments/sump09",
+      "icon": "env",
+      "thumbnail": "/environments/sump09/thumbnail.jpg"
+    },
+    {
+      "slug": "grid",
+      "kind": "environment",
+      "category": "Environments",
+      "name": "Grid",
+      "description": "An empty grid floor for clean motion tests.",
+      "publisher": "team",
+      "price": "Free",
+      "installPath": "environments/grid",
+      "icon": "env"
+    },
+    {
+      "slug": "rook",
+      "kind": "agent",
+      "category": "Agents",
+      "name": "Rook",
+      "description": "Companion body: MakeHuman (CC0) character on a Mixamo-style rig, moved live by the motion service.",
+      "publisher": "team",
+      "price": "Free",
+      "installPath": "shells/rook",
+      "icon": "agent",
+      "thumbnail": "/shells/rook/thumbnail.jpg"
+    },
+    {
+      "slug": "terminal",
+      "kind": "panel",
+      "category": "Panels",
+      "name": "Terminal panel",
+      "description": "A shell the agent runs commands in, placed in the scene.",
+      "publisher": "team",
+      "price": "Free",
+      "builtin": true,
+      "icon": "panel"
+    },
+    {
+      "slug": "browser",
+      "kind": "panel",
+      "category": "Panels",
+      "name": "Browser panel",
+      "description": "A web page the agent opens and drives beside it.",
+      "publisher": "team",
+      "price": "Free",
+      "builtin": true,
+      "icon": "panel"
+    },
+    {
+      "slug": "video",
+      "kind": "panel",
+      "category": "Panels",
+      "name": "Video panel",
+      "description": "YouTube playback the agent can start and control.",
+      "publisher": "team",
+      "price": "Free",
+      "builtin": true,
+      "icon": "panel"
+    },
+    {
+      "slug": "drawing",
+      "kind": "panel",
+      "category": "Tools",
+      "name": "Annotations",
+      "description": "Lines, arrows and highlights the agent draws in space.",
+      "publisher": "team",
+      "price": "Free",
+      "builtin": true,
+      "icon": "skill"
+    },
+    {
+      "slug": "edge-voices",
+      "kind": "voice",
+      "category": "Voices",
+      "name": "Edge neural voices",
+      "description": "Free text-to-speech voices; pick one per agent.",
+      "publisher": "team",
+      "price": "Free",
+      "builtin": true,
+      "icon": "voice"
+    }
+  ]
+}

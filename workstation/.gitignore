@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Turbo
+.turbo/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+shells/*/.env
+
+# Certificates
+*.pem
+*.key
+*.crt
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.vscode/settings.json
+.idea/
+.cursor/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Raw asset downloads (processed versions live in shells/*/models/)
+chars/
+.runtime/
+# What someone changed about an agent (see packages/runtime/src/shell-loader.ts)
+shells/*/shell.local.yaml
+shells/*/chats/
+shells/*/memory/
+
+# Bodies you own but may not redistribute (Mixamo, purchased models): local only
+shells/*/models/private/*
+!shells/*/models/private/README.md

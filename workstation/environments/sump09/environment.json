@@ -1,0 +1,622 @@
+{
+ "name": "Sump 09 \u00b7 Bypass Exchange",
+ "description": "A municipal pumping station with a limb repair shop on one side. 14 \u00d7 15 m.",
+ "model": "scene.glb",
+ "background": [
+  0.086,
+  0.11,
+  0.106
+ ],
+ "ambient": {
+  "color": [
+   0.71,
+   0.765,
+   0.718
+  ],
+  "energy": 0.47
+ },
+ "lights": [
+  {
+   "color": [
+    0.7,
+    0.83,
+    0.88
+   ],
+   "energy": 1.585,
+   "name": "Entry_Fill",
+   "position": [
+    0.0,
+    3.82,
+    5.91
+   ],
+   "range": 5.0,
+   "shadow": false,
+   "type": "OmniLight3D"
+  },
+  {
+   "color": [
+    0.78,
+    0.85,
+    0.83
+   ],
+   "energy": 1.768,
+   "name": "Central_Worklight",
+   "position": [
+    0.48,
+    3.85,
+    2.57
+   ],
+   "range": 6.0,
+   "shadow": true,
+   "type": "OmniLight3D"
+  },
+  {
+   "color": [
+    0.64,
+    0.81,
+    0.83
+   ],
+   "energy": 2.195,
+   "name": "Aisle_Canopy",
+   "position": [
+    1.35,
+    3.78,
+    -0.95
+   ],
+   "range": 6.80000019073486,
+   "shadow": true,
+   "type": "OmniLight3D"
+  },
+  {
+   "color": [
+    1.0,
+    0.77,
+    0.55
+   ],
+   "energy": 2.134,
+   "name": "Workshop_Overhead",
+   "position": [
+    -4.6,
+    3.63,
+    -0.36
+   ],
+   "range": 5.19999980926514,
+   "shadow": true,
+   "type": "OmniLight3D"
+  },
+  {
+   "color": [
+    1.0,
+    0.76,
+    0.54
+   ],
+   "energy": 1.28,
+   "name": "Limb_Service_Task_Light",
+   "position": [
+    -4.82,
+    2.43,
+    -3.04
+   ],
+   "range": 3.70000004768372,
+   "shadow": false,
+   "type": "OmniLight3D"
+  },
+  {
+   "color": [
+    0.93,
+    0.69,
+    0.49
+   ],
+   "energy": 0.659,
+   "name": "Left_Stock_Light",
+   "position": [
+    -5.04,
+    3.64,
+    -5.29
+   ],
+   "range": 3.90000009536743,
+   "shadow": false,
+   "type": "OmniLight3D"
+  },
+  {
+   "color": [
+    0.68,
+    0.86,
+    0.78
+   ],
+   "energy": 1.195,
+   "name": "Flow_Control_Task_Light",
+   "position": [
+    4.57,
+    2.35,
+    -3.21
+   ],
+   "range": 3.90000009536743,
+   "shadow": false,
+   "type": "OmniLight3D"
+  },
+  {
+   "color": [
+    0.66,
+    0.87,
+    0.85
+   ],
+   "energy": 1.622,
+   "name": "Control_Overhead",
+   "position": [
+    4.68,
+    3.77,
+    -0.39
+   ],
+   "range": 5.0,
+   "shadow": true,
+   "type": "OmniLight3D"
+  },
+  {
+   "color": [
+    1.0,
+    0.55,
+    0.28
+   ],
+   "energy": 1.646,
+   "name": "Intake_Amber_High",
+   "position": [
+    0.0,
+    3.63,
+    -5.83
+   ],
+   "range": 4.09999990463257,
+   "shadow": true,
+   "type": "OmniLight3D"
+  },
+  {
+   "color": [
+    1.0,
+    0.52,
+    0.28
+   ],
+   "energy": 0.951,
+   "name": "Intake_Cage_Bounce",
+   "position": [
+    0.0,
+    1.77,
+    -5.75
+   ],
+   "range": 3.20000004768372,
+   "shadow": false,
+   "type": "OmniLight3D"
+  },
+  {
+   "color": [
+    0.59,
+    0.77,
+    1.0
+   ],
+   "energy": 2.439,
+   "name": "Shaft_Window",
+   "position": [
+    7.47,
+    3.11,
+    -4.38
+   ],
+   "range": 7.09999990463257,
+   "shadow": false,
+   "type": "OmniLight3D"
+  },
+  {
+   "color": [
+    0.78,
+    0.79,
+    0.73
+   ],
+   "energy": 0.683,
+   "name": "Entry_Bounce",
+   "position": [
+    0.0,
+    1.35,
+    3.38
+   ],
+   "range": 6.19999980926514,
+   "shadow": false,
+   "type": "OmniLight3D"
+  },
+  {
+   "color": [
+    0.67,
+    0.82,
+    0.89
+   ],
+   "energy": 0.793,
+   "name": "Intake_Aisle_Fill",
+   "position": [
+    1.18,
+    3.72,
+    -4.44
+   ],
+   "range": 5.30000019073486,
+   "shadow": false,
+   "type": "OmniLight3D"
+  }
+ ],
+ "spawn": {
+  "viewer": {
+   "position": [
+    0.0,
+    0.025,
+    6.25
+   ],
+   "yaw": 0
+  },
+  "agent": {
+   "position": [
+    -4.4,
+    0.025,
+    -1.9
+   ],
+   "yaw": 0.35
+  }
+ },
+ "anchors": [
+  {
+   "category": "",
+   "name": "Temporary_Permit_Reader",
+   "position": [
+    2.67,
+    1.26,
+    5.0
+   ]
+  },
+  {
+   "category": "",
+   "name": "Queue_Seating",
+   "position": [
+    -4.3,
+    0.5,
+    5.89
+   ]
+  },
+  {
+   "category": "",
+   "name": "Lunch_Tin",
+   "position": [
+    -4.83,
+    0.56,
+    5.79
+   ]
+  },
+  {
+   "category": "",
+   "name": "Discarded_Transit_Pass",
+   "position": [
+    -3.65,
+    0.56,
+    5.86
+   ]
+  },
+  {
+   "category": "",
+   "name": "Municipal_Help_Point",
+   "position": [
+    4.22,
+    1.47,
+    5.17
+   ]
+  },
+  {
+   "category": "",
+   "name": "Service_Handset",
+   "position": [
+    3.9,
+    1.55,
+    5.19
+   ]
+  },
+  {
+   "category": "",
+   "name": "Amber_Diagnostic_Terminal",
+   "position": [
+    -5.87,
+    1.38,
+    -3.34
+   ]
+  },
+  {
+   "category": "",
+   "name": "Diagnostic_Keyboard",
+   "position": [
+    -5.87,
+    1.03,
+    -2.85
+   ]
+  },
+  {
+   "category": "",
+   "name": "Open_Prosthetic_Forearm",
+   "position": [
+    -4.81,
+    1.17,
+    -3.1
+   ]
+  },
+  {
+   "category": "",
+   "name": "Bench_Vise",
+   "position": [
+    -3.48,
+    1.18,
+    -2.81
+   ]
+  },
+  {
+   "category": "",
+   "name": "Soldering_Iron_and_Cradle",
+   "position": [
+    -3.85,
+    1.09,
+    -3.3
+   ]
+  },
+  {
+   "category": "",
+   "name": "Shift_Mug",
+   "position": [
+    -6.39,
+    1.02,
+    -2.98
+   ]
+  },
+  {
+   "category": "",
+   "name": "Work_Order_024197",
+   "position": [
+    -4.71,
+    1.02,
+    -2.81
+   ]
+  },
+  {
+   "category": "",
+   "name": "Seal_Packet",
+   "position": [
+    -6.43,
+    1.04,
+    -3.39
+   ]
+  },
+  {
+   "category": "",
+   "name": "Hung_Hand_Tools",
+   "position": [
+    -4.71,
+    1.62,
+    -3.4
+   ]
+  },
+  {
+   "category": "",
+   "name": "Operator_Stool",
+   "position": [
+    -5.29,
+    0.58,
+    -1.87
+   ]
+  },
+  {
+   "category": "",
+   "name": "Quarantine_Drawers",
+   "position": [
+    -5.9,
+    0.76,
+    0.39
+   ]
+  },
+  {
+   "category": "",
+   "name": "Open_Refit_Case",
+   "position": [
+    -6.19,
+    1.14,
+    -0.08
+   ]
+  },
+  {
+   "category": "",
+   "name": "Spare_Servo_Canisters",
+   "position": [
+    -5.56,
+    1.12,
+    -0.14
+   ]
+  },
+  {
+   "category": "",
+   "name": "Loose_Manifest",
+   "position": [
+    -5.19,
+    1.12,
+    0.04
+   ]
+  },
+  {
+   "category": "",
+   "name": "Optic_Assembly_Tray",
+   "position": [
+    -5.58,
+    1.17,
+    0.15
+   ]
+  },
+  {
+   "category": "",
+   "name": "Intake_SCADA_Display",
+   "position": [
+    4.42,
+    1.93,
+    -3.47
+   ]
+  },
+  {
+   "category": "",
+   "name": "Differential_Pressure_Gauges",
+   "position": [
+    3.44,
+    1.93,
+    -3.6
+   ]
+  },
+  {
+   "category": "",
+   "name": "Isolation_Toggles",
+   "position": [
+    5.53,
+    1.89,
+    -3.62
+   ]
+  },
+  {
+   "category": "",
+   "name": "Manual_Cutover_Lever",
+   "position": [
+    5.49,
+    1.36,
+    -3.14
+   ]
+  },
+  {
+   "category": "",
+   "name": "Handover_Clipboard",
+   "position": [
+    3.3,
+    1.05,
+    -3.22
+   ]
+  },
+  {
+   "category": "",
+   "name": "Basin_Radio",
+   "position": [
+    6.02,
+    1.2,
+    -3.25
+   ]
+  },
+  {
+   "category": "",
+   "name": "Operator_Thermos",
+   "position": [
+    3.54,
+    1.05,
+    -3.39
+   ]
+  },
+  {
+   "category": "",
+   "name": "Filter_Locker",
+   "position": [
+    6.28,
+    1.21,
+    0.25
+   ]
+  },
+  {
+   "category": "",
+   "name": "Staged_Filter_Cartridges",
+   "position": [
+    5.3,
+    0.35,
+    -0.13
+   ]
+  },
+  {
+   "category": "",
+   "name": "Portable_Diagnostic_Cart",
+   "position": [
+    0.64,
+    1.0,
+    -0.02
+   ]
+  },
+  {
+   "category": "",
+   "name": "Portable_Oscilloscope",
+   "position": [
+    0.63,
+    1.15,
+    -0.43
+   ]
+  },
+  {
+   "category": "",
+   "name": "Wire_Spool",
+   "position": [
+    0.42,
+    0.97,
+    -0.14
+   ]
+  },
+  {
+   "category": "",
+   "name": "Folded_Wipe",
+   "position": [
+    0.92,
+    0.96,
+    -0.31
+   ]
+  },
+  {
+   "category": "",
+   "name": "Emergency_Shutoff_Pedestal",
+   "position": [
+    2.51,
+    1.1,
+    -4.35
+   ]
+  },
+  {
+   "category": "",
+   "name": "Main_Intake_Impeller",
+   "position": [
+    0.0,
+    2.07,
+    -6.04
+   ]
+  },
+  {
+   "category": "",
+   "name": "Return_Valve_Handwheel",
+   "position": [
+    -3.51,
+    1.8,
+    -6.32
+   ]
+  },
+  {
+   "category": "",
+   "name": "Intake_Valve_Handwheel",
+   "position": [
+    3.48,
+    1.73,
+    -6.31
+   ]
+  },
+  {
+   "category": "",
+   "name": "Intake_Maintenance_Case",
+   "position": [
+    4.55,
+    0.34,
+    -5.62
+   ]
+  },
+  {
+   "category": "",
+   "name": "Sealed_Transfer_Hatch",
+   "position": [
+    -4.86,
+    1.26,
+    -7.05
+   ]
+  }
+ ],
+ "license": "Made for this project. Same license as the repository."
+}

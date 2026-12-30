@@ -1,0 +1,480 @@
+{
+  "name": "Studio office",
+  "description": "An office for four on a high floor at night: one long desk, bookshelves, a sink, and the city outside. By Arun Babu, relit.",
+  "model": "scene.glb",
+  "background": [0.012, 0.018, 0.05],
+  "sky": {
+    "top": [0.006, 0.01, 0.035],
+    "horizon": [0.075, 0.075, 0.17],
+    "ground": [0.012, 0.012, 0.022]
+  },
+  "exposure": 1.05,
+  "reflections": 0.22,
+  "hemisphere": {
+    "sky": [0.75, 0.72, 0.78],
+    "ground": [0.36, 0.27, 0.2],
+    "energy": 0.52
+  },
+  "lights": [
+    {
+      "name": "Ceiling",
+      "type": "DirectionalLight3D",
+      "direction": [0.18, -1, 0.12],
+      "color": [1, 0.86, 0.7],
+      "energy": 0.55,
+      "shadow": true
+    },
+    {
+      "name": "Track_West",
+      "type": "SpotLight3D",
+      "position": [-1.9, 2.6, -0.7],
+      "direction": [-0.12, -1, 0],
+      "color": [1, 0.85, 0.68],
+      "energy": 3.6,
+      "range": 6,
+      "angle": 64
+    },
+    {
+      "name": "Track_Middle",
+      "type": "SpotLight3D",
+      "position": [0, 2.6, -0.7],
+      "direction": [0, -1, 0],
+      "color": [1, 0.85, 0.68],
+      "energy": 3.4,
+      "range": 6,
+      "angle": 60
+    },
+    {
+      "name": "Track_East",
+      "type": "SpotLight3D",
+      "position": [1.9, 2.6, -0.7],
+      "direction": [0.12, -1, 0],
+      "color": [1, 0.85, 0.68],
+      "energy": 3.6,
+      "range": 6,
+      "angle": 64
+    },
+    {
+      "name": "Shelves",
+      "type": "SpotLight3D",
+      "position": [0, 2.6, 0.35],
+      "direction": [0, -0.75, 1],
+      "color": [1, 0.85, 0.68],
+      "energy": 2.6,
+      "range": 4,
+      "angle": 52
+    },
+    {
+      "name": "Carpet_Corner",
+      "type": "OmniLight3D",
+      "position": [0, 1.9, -4.5],
+      "color": [1, 0.84, 0.66],
+      "energy": 0.4,
+      "range": 7
+    },
+    {
+      "name": "Sink",
+      "type": "SpotLight3D",
+      "position": [2.4, 2.8, 3.3],
+      "direction": [-0.15, -1, 0],
+      "color": [1, 0.85, 0.68],
+      "energy": 3.2,
+      "range": 5,
+      "angle": 62
+    },
+    {
+      "name": "Window_Nook",
+      "type": "SpotLight3D",
+      "position": [-3.0, 2.8, 3.1],
+      "direction": [0, -1, 0],
+      "color": [1, 0.85, 0.68],
+      "energy": 2.4,
+      "range": 5,
+      "angle": 58
+    },
+    {
+      "name": "City_North",
+      "type": "OmniLight3D",
+      "position": [0, 1.7, -5.6],
+      "color": [0.35, 0.48, 1],
+      "energy": 0.45,
+      "range": 5
+    },
+    {
+      "name": "City_West",
+      "type": "OmniLight3D",
+      "position": [-3.9, 1.7, -2.4],
+      "color": [0.35, 0.48, 1],
+      "energy": 0.4,
+      "range": 5
+    }
+  ],
+  "spawn": {
+    "viewer": {
+      "position": [3.35, 0.01, -5.1],
+      "yaw": 2.62
+    },
+    "agent": {
+      "position": [1.8, 0.015, -2.8],
+      "yaw": 2.3
+    }
+  },
+  "anchors": [
+    {
+      "name": "Desk",
+      "position": [0, 0.8, -0.65]
+    },
+    {
+      "name": "Big_Monitor",
+      "position": [-0.5, 1.1, 0.37]
+    },
+    {
+      "name": "Code_Monitor",
+      "position": [0.54, 1.1, 0.48]
+    },
+    {
+      "name": "Bookshelves",
+      "position": [0, 1.5, 1.9]
+    },
+    {
+      "name": "Sink",
+      "position": [1.3, 1.1, 3.3]
+    },
+    {
+      "name": "Front_Door",
+      "position": [4.1, 1.2, 3.5]
+    },
+    {
+      "name": "North_Window",
+      "position": [0, 1.6, -5.9]
+    },
+    {
+      "name": "West_Window",
+      "position": [-4.1, 1.6, -2.5]
+    },
+    {
+      "name": "Carpet",
+      "position": [0, 0, -4.4]
+    }
+  ],
+  "credit": "Studio Office Interior by Arun Babu. https://sketchfab.com/3d-models/studio-office-interior-8a43d357b98b4f7aadba6946d812869a",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: simplified, relit, new chairs, screens, posters, books and stone, clear windows, a city outside.",
+  "things": [
+    {
+      "id": "desk-big-monitor",
+      "name": "desk with the big monitor",
+      "kind": "table",
+      "position": [-0.52, 0, 0.37],
+      "size": [1.03, 0.76, 2.05],
+      "on": [
+        "big monitor",
+        "keyboard",
+        "mouse",
+        "pencil cup",
+        "coffee cup"
+      ]
+    },
+    {
+      "id": "desk-laptop",
+      "name": "desk with the laptop",
+      "kind": "table",
+      "position": [-0.52, 0, -1.68],
+      "size": [1.03, 0.76, 2.05],
+      "on": [
+        "laptop",
+        "coffee cup"
+      ]
+    },
+    {
+      "id": "desk-code-monitor",
+      "name": "desk with the code monitor",
+      "kind": "table",
+      "position": [0.53, 0, 0.37],
+      "size": [1.05, 0.76, 2.05],
+      "on": [
+        "monitor",
+        "keyboard",
+        "mouse"
+      ]
+    },
+    {
+      "id": "desk-tablets",
+      "name": "desk with the tablets",
+      "kind": "table",
+      "position": [0.53, 0, -1.68],
+      "size": [1.05, 0.76, 2.05],
+      "on": [
+        "2 tablets",
+        "pencil cup"
+      ]
+    },
+    {
+      "id": "office-chair-1",
+      "name": "office chair at the big monitor",
+      "kind": "seat",
+      "position": [-1.46, 0.01, 0.4],
+      "size": [0.62, 1.03, 0.62],
+      "seat": {
+        "height": 0.48,
+        "yaw": 1.57
+      }
+    },
+    {
+      "id": "office-chair-2",
+      "name": "office chair at the laptop",
+      "kind": "seat",
+      "position": [-1.47, 0.01, -1.86],
+      "size": [0.62, 1.03, 0.62],
+      "seat": {
+        "height": 0.48,
+        "yaw": 1.42
+      }
+    },
+    {
+      "id": "office-chair-3",
+      "name": "office chair at the code monitor",
+      "kind": "seat",
+      "position": [1.46, 0.01, 0.47],
+      "size": [0.62, 1.03, 0.62],
+      "seat": {
+        "height": 0.48,
+        "yaw": -1.57
+      }
+    },
+    {
+      "id": "office-chair-4",
+      "name": "office chair at the tablets",
+      "kind": "seat",
+      "position": [1.45, 0.01, -1.84],
+      "size": [0.62, 1.03, 0.62],
+      "seat": {
+        "height": 0.48,
+        "yaw": -1.4
+      }
+    },
+    {
+      "id": "big-monitor",
+      "name": "big curved monitor",
+      "kind": "appliance",
+      "position": [-0.43, 0.76, 0.37],
+      "size": [0.25, 0.69, 0.94],
+      "screen": {
+        "position": [-0.516, 1.166, 0.373],
+        "width": 0.91,
+        "yaw": -1.571
+      }
+    },
+    {
+      "id": "code-monitor",
+      "name": "monitor with code on it",
+      "kind": "appliance",
+      "position": [0.5, 0.77, 0.48],
+      "size": [0.44, 0.54, 0.75],
+      "screen": {
+        "position": [0.565, 1.088, 0.481],
+        "width": 0.67,
+        "yaw": 1.571
+      }
+    },
+    {
+      "id": "laptop",
+      "name": "laptop",
+      "kind": "appliance",
+      "position": [-0.58, 0.76, -1.88],
+      "size": [0.44, 0.32, 0.49],
+      "screen": {
+        "position": [-0.432, 0.922, -1.893],
+        "width": 0.436,
+        "height": 0.298,
+        "yaw": -1.471,
+        "tilt": 0.246
+      }
+    },
+    {
+      "id": "tablet-light",
+      "name": "white tablet",
+      "kind": "appliance",
+      "position": [0.67, 0.77, -2.08],
+      "size": [0.51, 0.25, 0.4],
+      "screen": {
+        "position": [0.509, 0.897, -2.08],
+        "width": 0.374,
+        "height": 0.243,
+        "yaw": 1.571,
+        "tilt": 0.475
+      }
+    },
+    {
+      "id": "tablet-dark",
+      "name": "black tablet",
+      "kind": "appliance",
+      "position": [0.65, 0.76, -1.6],
+      "size": [0.34, 0.21, 0.44],
+      "screen": {
+        "position": [0.655, 0.871, -1.601],
+        "width": 0.374,
+        "height": 0.243,
+        "yaw": 2.012,
+        "tilt": 0.785
+      }
+    },
+    {
+      "id": "coffee-cup-1",
+      "name": "coffee cup",
+      "kind": "food",
+      "position": [-0.78, 0.76, -1.43],
+      "size": [0.1, 0.1, 0.1]
+    },
+    {
+      "id": "coffee-cup-2",
+      "name": "coffee cup",
+      "kind": "food",
+      "position": [-0.78, 0.76, -0.07],
+      "size": [0.1, 0.1, 0.1]
+    },
+    {
+      "id": "drawers",
+      "name": "drawers under the desk",
+      "kind": "furniture",
+      "position": [0.02, 0, -0.64],
+      "size": [2.1, 0.68, 1.12]
+    },
+    {
+      "id": "bookshelves",
+      "name": "bookshelves",
+      "kind": "furniture",
+      "position": [0.0, 0.86, 1.99],
+      "size": [2.74, 1.57, 0.56],
+      "on": [
+        "books",
+        "folders"
+      ]
+    },
+    {
+      "id": "folders",
+      "name": "row of folders",
+      "kind": "decor",
+      "position": [-0.9, 0.9, 2.05],
+      "size": [0.75, 0.26, 0.24]
+    },
+    {
+      "id": "sink",
+      "name": "sink with a marble top",
+      "kind": "fixture",
+      "position": [1.28, 0.16, 3.39],
+      "size": [0.83, 0.95, 2.3],
+      "on": [
+        "soap"
+      ]
+    },
+    {
+      "id": "mirror",
+      "name": "mirror",
+      "kind": "fixture",
+      "position": [0.93, 1.26, 3.39],
+      "size": [0.05, 1.15, 1.42]
+    },
+    {
+      "id": "front-door",
+      "name": "front door",
+      "kind": "door",
+      "position": [4.29, 0, 3.54],
+      "size": [0.41, 2.51, 1.45]
+    },
+    {
+      "id": "glass-doors-carpet",
+      "name": "glass doors by the carpet",
+      "kind": "door",
+      "position": [4.16, 0, -4.32],
+      "size": [0.14, 2.83, 2.7]
+    },
+    {
+      "id": "glass-doors-nook",
+      "name": "glass doors behind the shelves",
+      "kind": "door",
+      "position": [-4.16, 0, 2.87],
+      "size": [0.14, 2.72, 2.36]
+    },
+    {
+      "id": "window-north",
+      "name": "long window over the city",
+      "kind": "window",
+      "position": [-0.01, 0.65, -5.96],
+      "size": [7.77, 2.05, 0.21]
+    },
+    {
+      "id": "window-west",
+      "name": "window beside the desks",
+      "kind": "window",
+      "position": [-4.18, 0.65, -2.54],
+      "size": [0.21, 2.05, 6.24]
+    },
+    {
+      "id": "poster-rings",
+      "name": "poster of blue rings",
+      "kind": "decor",
+      "position": [4.11, 1.13, -1.77],
+      "size": [0.03, 1.36, 0.95]
+    },
+    {
+      "id": "poster-figure",
+      "name": "poster of a robot made of blocks",
+      "kind": "decor",
+      "position": [2.92, 0.77, 4.5],
+      "size": [0.88, 1.26, 0.02]
+    },
+    {
+      "id": "carpet",
+      "name": "dark carpet",
+      "kind": "decor",
+      "position": [0.0, 0, -4.43],
+      "size": [8.2, 0.02, 2.73]
+    },
+    {
+      "id": "track-lights",
+      "name": "track lights",
+      "kind": "light",
+      "position": [-0.0, 2.62, -0.65],
+      "size": [4.17, 0.32, 3.53]
+    }
+  ],
+  "areas": [
+    {
+      "name": "at the desks",
+      "polygon": [
+        [-4.1, -3.05],
+        [4.1, -3.05],
+        [4.1, 1.7],
+        [-4.1, 1.7]
+      ]
+    },
+    {
+      "name": "on the carpet by the windows",
+      "polygon": [
+        [-4.2, -6],
+        [4.2, -6],
+        [4.2, -3.05],
+        [-4.2, -3.05]
+      ]
+    },
+    {
+      "name": "by the front door and the sink",
+      "polygon": [
+        [0.9, 1.7],
+        [4.3, 1.7],
+        [4.3, 4.7],
+        [0.9, 4.7]
+      ]
+    },
+    {
+      "name": "behind the bookshelves",
+      "polygon": [
+        [-4.3, 1.7],
+        [0.9, 1.7],
+        [0.9, 4.7],
+        [-4.3, 4.7]
+      ]
+    }
+  ],
+  "setting": "A quiet office on a high floor at night, with the lights of the city outside."
+}

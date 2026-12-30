@@ -1,0 +1,27 @@
+# Runs the specter command for real on Windows. Only when the scripts change.
+name: windows
+
+on:
+  push:
+    paths: [bin/**, scripts/windows/**, tests/windows/**, scripts/report.mjs, "*.bat", .github/workflows/windows.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  command:
+    runs-on: windows-latest
+    timeout-minutes: 32
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - timeout-minutes: 25
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tests\windows\command.ps1

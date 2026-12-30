@@ -1,0 +1,29 @@
+{
+  "name": "@workstation/gateway",
+  "version": "1.0.0",
+  "description": "WebSocket gateway for the workstation — routes between agent bindings and shell surfaces",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rimraf dist",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@workstation/bindings": "*",
+    "@workstation/core": "*",
+    "@workstation/runtime": "*",
+    "ws": "^8.18.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.0"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "workstation",
+    "spatial",
+    "ai-agents"
+  ]
+}

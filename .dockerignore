@@ -1,0 +1,26 @@
+# Slim build context (Railway / docker build). Keep in sync with local-only trees in .gitignore.
+# The Python Railway image does not bundle documentation.
+docs/
+
+.git
+.gitignore
+.dockerignore
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+.venv
+venv
+node_modules
+**/node_modules
+**/dist
+**/.turbo
+# Local troubleshooting captures must never enter a release or Railway image.
+image.png
+image copy.png
+*.egg-info
+.eggs
+dist
+htmlcov
+.coverage
+.mypy_cache
+.ruff_cache

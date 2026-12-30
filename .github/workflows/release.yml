@@ -1,0 +1,41 @@
+# A tag such as v0.2.0-beta.1 becomes a release, if the tests pass and the version matches.
+name: release
+
+on:
+  push:
+    tags: ["v[0-9]*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.0.1
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node scripts/release-notes.mjs "$GITHUB_REF_NAME"
+      - run: uv sync --extra dev && uv run ruff check specter tests && uv run pytest
+      - run: uv run --extra dev pytest -q
+        working-directory: motion
+      - run: npm ci --no-audit --no-fund && npm test
+        working-directory: workstation
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          node scripts/release-notes.mjs "$GITHUB_REF_NAME" > notes.md
+          case "$GITHUB_REF_NAME" in *-*) pre=--prerelease ;; *) pre= ;; esac
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Specter ${GITHUB_REF_NAME#v}" --notes-file notes.md $pre
+        env:
+          GH_TOKEN: ${{ github.token }}

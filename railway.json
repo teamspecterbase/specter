@@ -1,0 +1,9 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "buildCommand": "pip install '.[railway,api,full]'"
+  },
+  "deploy": {
+    "startCommand": "/bin/sh -c 'if [ \"$SPECTER_RAILWAY_ROLE\" = \"api\" ]; then exec /app/docker/entrypoint-railway.sh -m specter.main api --host 0.0.0.0 --port \"${PORT:-8080}\"; elif [ \"$SPECTER_RAILWAY_ROLE\" = \"hands\" ]; then exec /app/docker/entrypoint-railway.sh -m specter.main hands --host 0.0.0.0 --port \"${PORT:-8080}\"; elif [ -n \"$SPECTER_ENTITY\" ]; then exec /app/docker/entrypoint-railway.sh -m specter.main worker \"$SPECTER_ENTITY\"; else echo \"Railway: set SPECTER_RAILWAY_ROLE=api or hands, or set SPECTER_ENTITY for the worker.\" >&2; exit 1; fi'"
+  }
+}

@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Workstation</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/azeret-mono.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/workstation.css" />
+  <link rel="stylesheet" href="/css/studio.css" />
+</head>
+<body class="ws">
+
+  <!-- The logo, drawn once and reused everywhere through #logo-mark -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo-mark" viewBox="0 0 1199 1199"><path fill-rule="evenodd" clip-rule="evenodd" d="M346.271 85.3687C363.217 68.4229 383.68 59.95 407.66 59.95H791.34C815.32 59.95 835.783 68.4229 852.729 85.3687L1041.69 274.331C1058.64 291.277 1067.11 311.74 1067.11 335.72V1103.08C1067.11 1127.06 1057.6 1131.74 1038.57 1117.11L861.841 981.142C842.817 966.514 823.793 966.514 804.769 981.142L628.036 1117.11C609.012 1131.74 589.988 1131.74 570.964 1117.11L394.231 981.142C375.207 966.514 356.183 966.514 337.159 981.142L160.426 1117.11C141.402 1131.74 131.89 1127.06 131.89 1103.08V335.72C131.89 311.74 140.363 291.277 157.309 274.331L346.271 85.3687ZM483.137 519.107C488.772 524.742 488.772 530.378 483.137 536.013L344.173 674.977C338.538 680.612 339.717 683.43 347.71 683.43H419.65C427.643 683.43 434.458 680.612 440.093 674.977L579.057 536.013C584.692 530.378 584.692 524.742 579.057 519.107L440.093 380.143C434.458 374.508 427.643 371.69 419.65 371.69H347.71C339.717 371.69 338.538 374.508 344.173 380.143L483.137 519.107ZM635.47 671.44C635.47 679.433 639.467 683.43 647.46 683.43H875.27C883.263 683.43 887.26 679.433 887.26 671.44V611.49C887.26 603.497 883.263 599.5 875.27 599.5H647.46C639.467 599.5 635.47 603.497 635.47 611.49V671.44Z"/></symbol></svg>
+
+  <!-- ═══ Title bar ═══ -->
+  <header class="ws-title">
+    <span class="ws-logo"><svg class="mark" viewBox="0 0 1199 1199" aria-hidden="true"><use href="#logo-mark"/></svg></span>
+    <nav class="ws-menu" aria-label="Menu" id="ws-menu">
+      <div class="ws-menu-item"><button class="ws-menu-btn">File</button>
+        <div class="ws-menu-pop">
+          <button data-cmd="new-agent">New agent…</button>
+          <button data-cmd="reload">Reload scene <kbd>Ctrl R</kbd></button>
+          <hr><button data-cmd="settings">Settings… <kbd>Ctrl ,</kbd></button>
+        </div></div>
+      <div class="ws-menu-item"><button class="ws-menu-btn">Edit</button>
+        <div class="ws-menu-pop">
+          <button data-cmd="undo">Undo <kbd>Ctrl Z</kbd></button>
+          <button data-cmd="redo">Redo <kbd>Ctrl Y</kbd></button>
+          <hr><button data-cmd="clear-objects">Clear spawned objects</button>
+          <button data-cmd="clear-drawings">Clear drawings</button>
+          <hr><button data-cmd="clear-all">Clear everything</button>
+        </div></div>
+      <div class="ws-menu-item"><button class="ws-menu-btn">View</button>
+        <div class="ws-menu-pop">
+          <button data-cmd="toggle-left">Outliner <kbd>Ctrl 1</kbd></button>
+          <button data-cmd="toggle-right">Inspector <kbd>Ctrl 2</kbd></button>
+          <button data-cmd="toggle-dock">Bottom panels <kbd>Ctrl J</kbd></button>
+          <hr><button data-cmd="refocus">Frame agent <kbd>F</kbd></button>
+          <button data-cmd="fullscreen">Full screen <kbd>F11</kbd></button>
+        </div></div>
+      <div class="ws-menu-item"><button class="ws-menu-btn">Scene</button>
+        <div class="ws-menu-pop" id="ws-scene-menu">
+          <button data-cmd="env:sump09">Sump 09 · Bypass Exchange</button>
+          <button data-cmd="env:grid">Grid</button>
+          <hr><button data-cmd="new-screen">New screen…</button>
+          <hr><button data-cmd="tab:store">Get more from the Store…</button>
+        </div></div>
+      <div class="ws-menu-item"><button class="ws-menu-btn">Agents</button>
+        <div class="ws-menu-pop">
+          <button data-cmd="tab:agents">Agent library</button>
+          <button data-cmd="edit-agent">Edit this agent… <kbd>Ctrl E</kbd></button>
+          <button data-cmd="new-agent">New agent…</button>
+          <hr><button data-cmd="terminal">Agent terminal</button>
+        </div></div>
+      <div class="ws-menu-item"><button class="ws-menu-btn">Window</button>
+        <div class="ws-menu-pop">
+          <button data-cmd="panel:outliner">Outliner</button>
+          <button data-cmd="panel:runtime">Runtime</button>
+          <button data-cmd="panel:inspector">Inspector</button>
+          <button data-cmd="panel:scene">Scene</button>
+          <hr><button data-cmd="tab:console">Chat</button>
+          <button data-cmd="panel:timeline">Activity timeline</button>
+          <button data-cmd="tab:output">Output</button>
+          <button data-cmd="tab:memory">Memory</button>
+          <button data-cmd="tab:agents">Agents</button>
+          <button data-cmd="tab:store">Store</button>
+          <hr><button data-cmd="reset-layout">Reset layout</button>
+        </div></div>
+      <div class="ws-menu-item"><button class="ws-menu-btn">Help</button>
+        <div class="ws-menu-pop">
+          <button data-cmd="help-tour">Show me around</button>
+          <button data-cmd="help-headset">Open on a headset…</button>
+          <button data-cmd="help-motion">Body motion (ARDY)…</button>
+          <button data-cmd="help-repo">Source on GitHub</button>
+        </div></div>
+    </nav>
+    <div class="ws-crumb" id="ws-crumb"><span id="ws-crumb-env">Scene</span><span class="sep">/</span><b id="ws-crumb-agent">Agent</b></div>
+    <div class="ws-title-right">
+      <div class="ws-transport" role="group" aria-label="Play controls">
+        <button id="ws-play" aria-label="Play" aria-pressed="false" title="Play: step into the scene in first person"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg></button>
+        <button id="ws-pause" aria-label="Pause" aria-pressed="false" title="Pause the world"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+        <button id="ws-stop" aria-label="Stop" title="Stop: back to the editor, with the scene as it was" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/></svg></button>
+      </div>
+      <div class="ws-seg" role="group" aria-label="View mode">
+        <button class="on" id="ws-mode-desktop">Desktop</button>
+        <button id="ws-mode-vr" title="Open in a headset with the scene around you">VR</button>
+        <button id="ar-btn" title="Open in a headset with your room visible">Passthrough</button>
+      </div>
+      <button class="topbar-btn" id="notif-btn" aria-label="Notifications" title="Notifications">
+        <svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1z" fill="currentColor"/></svg>
+        <span class="topbar-badge" id="notif-badge"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hosts the shared UI code expects; not part of the workstation layout -->
+  <div class="ws-legacy" aria-hidden="true">
+    <button id="sidebar-toggle"></button>
+    <button id="share-btn"></button>
+    <button id="theme-toggle"><svg id="theme-icon-sun"></svg><svg id="theme-icon-moon"></svg><svg id="theme-icon-periwinkle"></svg></button>
+    <button id="drawer-toggle"></button>
+    <button id="marketplace-btn"></button>
+    <button id="devtools-toggle"></button>
+    <div class="share-toast" id="share-toast">Link copied</div>
+    <aside class="context-drawer" id="context-drawer">
+      <div id="resize-drawer"></div><div id="resize-sidebar"></div>
+      <button id="drawer-close"></button>
+    </aside>
+    <div id="agent-mini-avatar"></div><span id="agent-dot"></span>
+  </div>
+
+  <div class="notif-panel" id="notif-panel">
+    <div class="notif-panel-header">
+      <span>Notifications</span>
+      <button class="notif-panel-clear" id="notif-clear">Clear all</button>
+    </div>
+    <div class="notif-panel-list" id="notif-list">
+      <div class="notif-empty">No notifications yet.</div>
+    </div>
+  </div>
+
+  <!-- ═══ Tool rail ═══ -->
+  <nav class="ws-rail" aria-label="Tools">
+    <button class="ws-icon-btn active" data-tool="select" aria-label="Select" title="Select (1)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l9 5-4 1-1.5 4z"/></svg></button>
+    <button class="ws-icon-btn" data-tool="move" aria-label="Move" title="Move (2)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13M8 1.5 6 3.5M8 1.5l2 2M8 14.5l-2-2M8 14.5l2-2M1.5 8l2-2M1.5 8l2 2M14.5 8l-2-2M14.5 8l-2 2"/></svg></button>
+    <button class="ws-icon-btn" data-tool="rotate" aria-label="Rotate" title="Rotate (3)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3"/></svg></button>
+    <div class="ws-sep"></div>
+    <div class="ws-rail-group" id="ws-rail-panels" role="group" aria-label="Panels"></div>
+    <div class="ws-sep"></div>
+    <button class="ws-icon-btn" id="terminal-toggle" aria-label="Agent terminal" title="Agent terminal"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M4.5 6.5 6.5 8l-2 1.5M8 10h3"/></svg></button>
+    <button class="ws-icon-btn" id="refocus-btn" aria-label="Frame agent" title="Frame agent (F)"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.5"/></svg></button>
+    <div class="ws-spacer"></div>
+    <button class="ws-icon-btn" id="fullscreen-btn" aria-label="Full screen" title="Full screen">
+      <svg id="fullscreen-icon-enter" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>
+      <svg id="fullscreen-icon-exit" viewBox="0 0 16 16" aria-hidden="true" style="display:none"><path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4"/></svg>
+    </button>
+    <button class="ws-icon-btn" id="settings-btn" aria-label="Settings" title="Settings"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.68 3.23L6.87 1.40L9.13 1.40L9.32 3.23L10.44 3.69L11.87 2.53L13.47 4.13L12.31 5.56L12.77 6.68L14.60 6.87L14.60 9.13L12.77 9.32L12.31 10.44L13.47 11.87L11.87 13.47L10.44 12.31L9.32 12.77L9.13 14.60L6.87 14.60L6.68 12.77L5.56 12.31L4.13 13.47L2.53 11.87L3.69 10.44L3.23 9.32L1.40 9.13L1.40 6.87L3.23 6.68L3.69 5.56L2.53 4.13L4.13 2.53L5.56 3.69Z" stroke-linejoin="round"/><circle cx="8" cy="8" r="2.1"/></svg></button>
+  </nav>
+
+  <!-- ═══ Left dock: outliner ═══ -->
+  <aside class="ws-left sidebar-host" aria-label="Outliner">
+    <section class="ws-outliner" id="ws-outliner" aria-label="Outliner">
+    <div class="ws-dock-head"><span class="ws-lbl">Outliner</span></div>
+    <div class="ws-scroll">
+      <div class="ws-tree" id="ws-tree-scene"></div>
+      <div class="ws-tree" style="padding-top:0">
+        <div class="ws-node"><span class="tw">▾</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 3.5h3l1 1h5v5h-9z"/></svg><span class="nm">Agents</span><button class="ws-btn" id="create-agent-btn" style="margin-left:auto;height:18px;padding:0 6px;font-size:10.5px" title="New agent">+</button></div>
+        <div class="agent-list"></div>
+      </div>
+      <div class="ws-tree" id="ws-tree-panels" style="padding-top:0"></div>
+    </div>
+    </section>
+    <div class="ws-runtime">
+      <div class="ws-runtime-head"><span class="ws-lbl">Runtime</span></div>
+      <div class="ws-row"><span class="ws-k">Motion</span><span class="ws-v" id="ws-rt-motion">—</span></div>
+      <div class="ws-row"><span class="ws-k">Skeleton</span><span class="ws-v" id="ws-rt-skeleton">—</span></div>
+      <div class="ws-row"><span class="ws-k">Brain</span><span class="ws-v" id="ws-rt-brain">—</span></div>
+      <div class="ws-row"><span class="ws-k">Headset</span><span class="ws-v" id="ws-rt-xr">checking…</span></div>
+    </div>
+  </aside>
+
+  <!-- ═══ Center: viewport + bottom dock ═══ -->
+  <main class="ws-center">
+    <div class="viewport-container">
+      <canvas id="viewport"></canvas>
+      <div id="css2d-overlay"></div>
+      <div class="ws-vp-chips">
+        <button class="ws-chip" id="ws-chip-env" title="Show or hide the environment">Environment</button>
+        <button class="ws-chip" id="ws-chip-grid" title="Show or hide the floor grid">Grid</button>
+        <button class="ws-chip" id="ws-chip-overlays" title="Show or hide agent overlays">Agent overlays</button>
+      </div>
+      <div class="ws-gizmo" aria-hidden="true"><svg width="54" height="54" viewBox="0 0 54 54" id="ws-gizmo-svg"><path id="ws-gz-y" d="M27 27V10" stroke="#7BD88F" stroke-width="2"/><path id="ws-gz-x" d="M27 27h17" stroke="#F0716B" stroke-width="2"/><path id="ws-gz-z" d="M27 27l-11 10" stroke="#FFFFFF" stroke-width="2"/></svg></div>
+      <div class="ws-label3d" id="ws-agent-label" hidden></div>
+      <div class="ws-vp-cam" id="ws-cam-readout">cam</div>
+      <div class="ws-crosshair" id="ws-crosshair" aria-hidden="true" hidden></div>
+      <div class="ws-paused" id="ws-paused" hidden><span>Paused</span></div>
+      <div class="ws-play-hint" id="ws-play-hint" hidden></div>
+      <input class="ws-play-talk" id="ws-play-talk" type="text" autocomplete="off" placeholder="Say something…" aria-label="Say something to the agent" hidden>
+      <div class="ws-drop"><span id="ws-drop-text">Release to place the agent</span></div>
+      <div class="subtitle-band">
+        <div class="subtitle-inner" id="subtitle">
+          <span class="subtitle-speaker" id="subtitle-speaker"></span>
+          <span id="subtitle-text"></span>
+        </div>
+      </div>
+      <div class="ar-controls" id="ar-controls">
+        <button id="reposition-btn">Reposition</button>
+        <button id="exit-ar-btn">Exit headset</button>
+      </div>
+    </div>
+
+    <section class="ws-dock" id="ws-dock" aria-label="Bottom dock">
+      <div class="ws-tabs" id="ws-dock-tabs" role="tablist">
+        <button class="ws-tab on" data-tab="console" role="tab">Chat</button>
+        <button class="ws-tab" data-tab="output" role="tab">Output</button>
+        <button class="ws-tab" data-tab="memory" role="tab">Memory</button>
+        <button class="ws-tab" data-tab="agents" role="tab">Agents</button>
+        <button class="ws-tab" data-tab="store" role="tab">Store</button>
+        <div class="ws-tabbar-right">
+          <span class="ws-hint" id="ws-tab-hint"></span>
+          <button class="ws-btn" id="ws-new-agent" style="display:none">+ New agent</button>
+          <label class="sr-only" for="ws-store-search">Search the store</label>
+          <input class="ws-field" id="ws-store-search" placeholder="Search assets, agents, skills…" style="display:none;width:240px;height:24px;font-family:var(--font-body);font-size:11.5px" />
+        </div>
+      </div>
+      <div class="ws-dock-body">
+        <!-- Chat + timeline -->
+        <div class="ws-pane on" data-pane="console">
+          <div class="ws-split-left">
+            <div class="ws-console">
+              <div class="convo-strip" id="recent-convo-list"></div>
+              <div id="transcript"></div>
+              <div class="command-bar">
+                <div class="command-inner">
+                  <div class="command-input-wrap">
+                    <textarea id="text-input" autocomplete="off" rows="1" aria-label="Message the agent"></textarea>
+                    <span class="command-placeholder" id="command-placeholder">Message the agent…</span>
+                  </div>
+                  <div class="command-actions">
+                    <button id="stop-turn-btn" aria-label="Stop response" title="Stop response (Esc)">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                    </button>
+                    <button id="send-btn" aria-label="Send" title="Send (Enter)">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <button id="mic-btn" aria-label="Start voice input" aria-pressed="false" title="Voice input">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/><path class="mic-off-mark" d="m3 3 18 18"/></svg>
+                </button>
+                <button class="context-status" id="context-status" aria-label="Compact context now" aria-live="polite" title="Click to compact older turns now, or type /compact.">Context</button>
+              </div>
+            </div>
+          </div>
+          <div class="ws-split-right">
+            <div class="ws-dock-head" style="height:29px"><span class="ws-lbl">Activity timeline</span><span class="mono" id="ws-tl-clock" style="font-size:10.5px;color:var(--ws-dim)">live</span></div>
+            <div class="ws-timeline" id="ws-timeline">
+              <div class="ws-lane"><span>Speech</span><div class="ws-track" data-lane="speech"></div></div>
+              <div class="ws-lane"><span>Motion</span><div class="ws-track" data-lane="motion"></div></div>
+              <div class="ws-lane"><span>Tools</span><div class="ws-track" data-lane="tools"></div></div>
+              <div class="ws-lane"><span>Panels</span><div class="ws-track" data-lane="panels"></div></div>
+              <div class="ws-playhead"></div>
+              <div class="ws-timeline-empty" id="ws-tl-empty">Activity appears here as the agent speaks, moves and uses tools.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Output: protocol, actions, behaviors, shell -->
+        <div class="ws-pane" data-pane="output">
+  
+  <div class="devpanel" id="devpanel">
+    <div class="devpanel-resize" id="devpanel-resize"></div>
+    <div class="devpanel-header">
+      <div class="devpanel-tabs">
+        <button class="devpanel-tab active" data-tab="protocol">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 14H4V8l8 5 8-5v10Zm-8-7L4 6h16l-8 5Z"/></svg>
+          Protocol
+        </button>
+        <button class="devpanel-tab" data-tab="actions">
+          <svg viewBox="0 0 24 24"><path d="M13 3v6h3L12 15V9H9l4-6Zm-1 18c-5.52 0-10-4.48-10-10S6.48 1 12 1s10 4.48 10 10-4.48 10-10 10Zm0-18c-4.42 0-8 3.58-8 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8Z"/></svg>
+          Actions
+        </button>
+        <button class="devpanel-tab" data-tab="animations">
+          <svg viewBox="0 0 24 24"><path d="M4 6.47 5.76 10H20v8H4V6.47M22 4h-4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4Z"/></svg>
+          Animations
+        </button>
+        <button class="devpanel-tab" data-tab="behaviors">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9Z"/></svg>
+          Behaviors
+        </button>
+      </div>
+      <div class="devpanel-spacer"></div>
+      <div class="devpanel-actions">
+        <button class="devpanel-action" id="devpanel-close" title="Close DevTools">
+          <svg viewBox="0 0 24 24"><path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="devpanel-body">
+      <!-- Protocol Inspector -->
+      <div class="devpanel-view active" id="devview-protocol">
+        <div class="proto-toolbar">
+          <input class="proto-filter" id="proto-filter" type="text" placeholder="Filter messages..." />
+          <button class="proto-badge-filter active" data-filter="all">All</button>
+          <button class="proto-badge-filter" data-filter="action">Actions</button>
+          <button class="proto-badge-filter" data-filter="event">Events</button>
+          <span class="proto-count" id="proto-count">0 messages</span>
+          <button class="proto-clear" id="proto-clear">Clear</button>
+        </div>
+        <div class="proto-log" id="proto-log"></div>
+      </div>
+
+      <!-- Action Tester -->
+      <div class="devpanel-view" id="devview-actions">
+        <div class="action-grid">
+          <div class="action-group">
+            <div class="action-group-title">Movement</div>
+            <div class="action-group-btns">
+              <button class="action-test-btn" data-action="move_to" data-args='{"target":"user","speed":"walk"}'>move_to(user)</button>
+              <button class="action-test-btn" data-action="move_to" data-args='{"target":{"x":-1.5,"y":0,"z":0},"speed":"walk"}'>move_to(left)</button>
+              <button class="action-test-btn" data-action="move_to" data-args='{"target":{"x":1.5,"y":0,"z":0},"speed":"walk"}'>move_to(right)</button>
+              <button class="action-test-btn" data-action="move_to" data-args='{"target":{"x":0,"y":0,"z":-1.5},"speed":"walk"}'>move_to(forward)</button>
+              <button class="action-test-btn" data-action="move_to" data-args='{"target":{"x":0,"y":0,"z":2},"speed":"walk"}'>move_to(away)</button>
+            </div>
+          </div>
+          <div class="action-group">
+            <div class="action-group-title">Gestures</div>
+            <div class="action-group-btns">
+              <button class="action-test-btn" data-action="gesture" data-args='{"gesture":"wave"}'>gesture(wave)</button>
+              <button class="action-test-btn" data-action="gesture" data-args='{"gesture":"nod"}'>gesture(nod)</button>
+              <button class="action-test-btn" data-action="gesture" data-args='{"gesture":"point"}'>gesture(point)</button>
+              <button class="action-test-btn" data-action="gesture" data-args='{"gesture":"shrug"}'>gesture(shrug)</button>
+              <button class="action-test-btn" data-action="gesture" data-args='{"gesture":"celebrate"}'>gesture(celebrate)</button>
+              <button class="action-test-btn" data-action="gesture" data-args='{"gesture":"dance"}'>gesture(dance)</button>
+              <button class="action-test-btn" data-action="gesture" data-args='{"gesture":"breakdancing"}'>gesture(breakdancing)</button>
+              <button class="action-test-btn" data-action="gesture" data-args='{"gesture":"twerking"}'>gesture(twerking)</button>
+              <button class="action-test-btn" data-action="gesture" data-args='{"gesture":"macarena"}'>gesture(macarena)</button>
+              <button class="action-test-btn" data-action="gesture" data-args='{"gesture":"hipHop"}'>gesture(hipHop)</button>
+              <button class="action-test-btn" data-action="gesture" data-args='{"gesture":"twistDance"}'>gesture(twistDance)</button>
+              <button class="action-test-btn" data-action="gesture" data-args='{"gesture":"cheering"}'>gesture(cheering)</button>
+              <button class="action-test-btn" data-action="gesture" data-args='{"gesture":"clapping"}'>gesture(clapping)</button>
+            </div>
+          </div>
+          <div class="action-group">
+            <div class="action-group-title">Emotions</div>
+            <div class="action-group-btns">
+              <button class="action-test-btn" data-action="emote" data-args='{"emotion":"happy","intensity":0.8}'>emote(happy)</button>
+              <button class="action-test-btn" data-action="emote" data-args='{"emotion":"excited","intensity":0.9}'>emote(excited)</button>
+              <button class="action-test-btn" data-action="emote" data-args='{"emotion":"curious","intensity":0.6}'>emote(curious)</button>
+              <button class="action-test-btn" data-action="emote" data-args='{"emotion":"thoughtful","intensity":0.5}'>emote(thoughtful)</button>
+              <button class="action-test-btn" data-action="emote" data-args='{"emotion":"concerned","intensity":0.6}'>emote(concerned)</button>
+              <button class="action-test-btn" data-action="emote" data-args='{"emotion":"calm","intensity":0.4}'>emote(calm)</button>
+            </div>
+          </div>
+          <div class="action-group">
+            <div class="action-group-title">Gaze & State</div>
+            <div class="action-group-btns">
+              <button class="action-test-btn" data-action="look_at" data-args='{"target":"user"}'>look_at(user)</button>
+              <button class="action-test-btn" data-action="look_at" data-args='{"target":"away"}'>look_at(away)</button>
+              <button class="action-test-btn" data-action="go_idle" data-args='{}'>go_idle()</button>
+              <button class="action-test-btn" data-action="set_mode" data-args='{"mode":"ambient"}'>set_mode(ambient)</button>
+              <button class="action-test-btn" data-action="set_mode" data-args='{"mode":"active"}'>set_mode(active)</button>
+            </div>
+          </div>
+          <div class="action-group">
+            <div class="action-group-title">Speech</div>
+            <div class="action-group-btns">
+              <button class="action-test-btn" data-action="speak" data-args='{"text":"Hello! This is a test of the spatial speech system."}'>speak(test)</button>
+              <button class="action-test-btn" data-action="speak" data-args='{"text":"I can see you there. Welcome to the workstation."}'>speak(greeting)</button>
+            </div>
+          </div>
+          <div class="action-builder">
+            <div class="action-builder-title">
+              <span>Custom Action</span>
+              <button class="action-record-btn" id="action-record-btn">Record</button>
+            </div>
+            <div class="action-builder-body">
+              <textarea class="action-builder-json" id="action-builder-json" spellcheck="false" placeholder='{"type":"action:speak","text":"Hello world"}'></textarea>
+              <div class="action-builder-actions">
+                <button class="action-test-btn" id="action-builder-send">Send Action</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animations -->
+      <div class="devpanel-view" id="devview-animations">
+        <div class="anim-panel" id="anim-panel">
+          <div class="anim-empty" id="anim-empty">No avatar loaded. Animations appear once an agent spawns.</div>
+        </div>
+      </div>
+
+      <!-- Behaviors -->
+      <div class="devpanel-view" id="devview-behaviors">
+        <div class="behavior-panel">
+          <div class="behavior-toolbar">
+            <select class="behavior-add-select" id="behavior-add-select">
+              <option value="">Add behavior...</option>
+              <option value="look-at-user">look-at-user</option>
+              <option value="idle-breathe">idle-breathe</option>
+              <option value="anchor-to-surface">anchor-to-surface</option>
+              <option value="proximity-greet">proximity-greet</option>
+              <option value="gesture-respond">gesture-respond</option>
+            </select>
+            <button class="behavior-add-btn" id="behavior-add-btn">Add</button>
+          </div>
+          <div class="behavior-list" id="behavior-list"></div>
+          <div class="behavior-output">
+            <div class="behavior-output-title">Merged Output</div>
+            <div class="behavior-output-body" id="behavior-output">No behaviors active</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shell Config -->
+    </div>
+  </div>
+
+
+        </div>
+
+        <div class="ws-pane" data-pane="memory"><div class="ws-memory" id="ws-memory"></div></div>
+        <div class="ws-pane" data-pane="agents"><div class="ws-cards" id="ws-agent-cards"></div></div>
+        <div class="ws-pane" data-pane="store">
+          <div class="ws-store">
+            <div class="ws-cats" id="ws-store-cats"></div>
+            <div class="ws-items" id="ws-store-items"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ Right dock: inspector ═══ -->
+  <aside class="ws-right" aria-label="Inspector">
+    <div class="ws-tabs" id="ws-insp-tabs">
+      <button class="ws-tab on" data-itab="inspector">Inspector</button>
+      <button class="ws-tab" data-itab="scene">Scene</button>
+    </div>
+    <div class="ws-insp-pane on" data-ipane="inspector">
+      <div class="ws-insp-head">
+        <div class="ws-insp-ico"><svg class="mark" viewBox="0 0 1199 1199" aria-hidden="true"><use href="#logo-mark"/></svg></div>
+        <div style="min-width:0"><div class="ws-insp-name drawer-shell-name" id="shell-name">Agent</div><div class="ws-insp-sub">Agent</div></div>
+        <button class="ws-btn ws-insp-edit" data-cmd="edit-agent" title="Everything that makes this agent who it is">Edit</button>
+      </div>
+      <div class="ws-insp-body">
+        <div class="ws-sec">
+          <span class="ws-lbl">Transform</span>
+          <div class="ws-xyz">
+            <span class="ws-k">Position</span><input class="ws-field" id="ws-px" aria-label="Position X"><input class="ws-field" id="ws-py" aria-label="Position Y"><input class="ws-field" id="ws-pz" aria-label="Position Z">
+            <span class="ws-k">Rotation</span><input class="ws-field" disabled value="0" aria-label="Rotation X"><input class="ws-field" id="ws-ry" aria-label="Rotation Y"><input class="ws-field" disabled value="0" aria-label="Rotation Z">
+            <span class="ws-k">Scale</span><input class="ws-field" id="ws-scale" aria-label="Scale"><span></span><span></span>
+          </div>
+        </div>
+        <div class="ws-sec">
+          <span class="ws-lbl">Body</span>
+          <div class="ws-row"><span class="ws-k">Model</span><span class="ws-v" id="ws-i-model">—</span></div>
+          <div class="ws-row"><span class="ws-k">Rig</span><span class="ws-v" id="ws-i-rig">—</span></div>
+          <div class="ws-row"><span class="ws-k">Retarget</span><span class="ws-v" id="ws-i-retarget">—</span></div>
+        </div>
+        <div class="ws-sec">
+          <span class="ws-lbl">Motion</span>
+          <div class="ws-row"><span class="ws-k">Source</span><span class="ws-v" id="ws-i-motion">—</span></div>
+          <div class="ws-row"><span class="ws-k">Prompt</span><span class="ws-v" id="ws-i-intent" title="">—</span></div>
+          <div class="ws-row"><span class="ws-k">Anchor root</span><button class="ws-toggle on" id="ws-i-anchor" aria-label="Anchor root" aria-pressed="true"></button></div>
+          <div class="ws-row" style="gap:6px"><input class="ws-field" id="ws-i-prompt" placeholder="Try: A person waves with their right hand." style="font-family:var(--font-body)"><button class="ws-btn" id="ws-i-send">Play</button></div>
+        </div>
+        <div class="ws-sec">
+          <span class="ws-lbl">Brain</span>
+          <div class="ws-row"><span class="ws-k">Provider</span><span class="ws-v" id="ws-i-provider">—</span></div>
+          <div class="ws-row"><span class="ws-k">Model</span><span class="ws-v" id="ws-i-model-brain">—</span></div>
+          <div class="ws-row"><span class="ws-k" title="Sends a picture through the agent's own eyes with each message. Uses some extra tokens.">Sees pictures</span><button class="ws-toggle on" id="ws-i-eyes" aria-label="Send pictures through the agent's eyes" aria-pressed="true"></button></div>
+          <div class="ws-row"><span class="ws-k"></span><button class="ws-btn" id="ws-i-brain">Change brain…</button></div>
+        </div>
+        <div class="ws-sec">
+          <span class="ws-lbl">Voice</span>
+          <div class="ws-voice" id="ws-voice">
+            <button class="ws-voice-current" id="ws-voice-current" aria-haspopup="listbox" aria-expanded="false" aria-controls="ws-voice-pop"><span id="ws-voice-name">Loading…</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5l3-3"/></svg></button>
+            <div class="ws-voice-pop" id="ws-voice-pop" hidden>
+              <input class="ws-voice-search" id="ws-voice-search" type="search" autocomplete="off" spellcheck="false" placeholder="Search voices: name, accent, style" aria-label="Search voices">
+              <div class="ws-voice-tabs" id="ws-voice-tabs" role="group" aria-label="Voice provider">
+                <button data-provider="cartesia">Cartesia</button><button data-provider="edge">Free</button>
+              </div>
+              <div class="ws-voice-list" id="ws-voice-list" role="listbox" aria-label="Voices"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ws-sec">
+          <span class="ws-lbl">Surfaces</span>
+          <div class="ws-surfaces" id="ws-i-surfaces"><span class="ws-chip on">Desktop</span><span class="ws-chip">VR</span><span class="ws-chip">Passthrough</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ws-insp-pane" data-ipane="scene">
+      <div class="ws-insp-body">
+        <div class="ws-sec">
+          <span class="ws-lbl">Environment</span>
+          <div class="ws-row"><span class="ws-k">Scene</span><select class="ws-select" id="ws-s-env"></select></div>
+          <div class="ws-row"><span class="ws-k">Show in VR</span><button class="ws-toggle on" id="ws-s-vr-env" aria-label="Show the environment in VR" aria-pressed="true"></button></div>
+          <div class="ws-row"><span class="ws-k">Prop anchors</span><span class="ws-v" id="ws-s-anchors">0</span></div>
+        </div>
+        <div class="ws-sec">
+          <span class="ws-lbl">Objects</span>
+          <div class="ws-row"><span class="ws-k">Spawned</span><span class="ws-v" id="ws-s-objects">0</span></div>
+          <div class="ws-row"><span class="ws-k">Panels</span><span class="ws-v" id="ws-s-panels">0</span></div>
+        </div>
+        <div class="ws-sec">
+          <span class="ws-lbl">Headset</span>
+          <div class="ws-row"><span class="ws-k">This device</span><span class="ws-v" id="ws-s-xr">—</span></div>
+          <div class="ws-row" style="align-items:flex-start"><span class="ws-k">Open on Quest</span><span class="ws-v" id="ws-s-url" style="white-space:normal;word-break:break-all">—</span></div>
+          <button class="ws-btn" id="ws-s-pair" hidden>Show code</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══ Status bar ═══ -->
+  <footer class="ws-status">
+    <span><span class="ws-dot" id="ws-sb-live"></span><span id="ws-sb-live-text">offline</span></span>
+    <span id="ws-sb-motion">motion offline</span>
+    <span id="ws-sb-fps">— fps</span>
+    <span id="ws-sb-brain">brain —</span>
+    <button id="ws-sb-usage" type="button" title="What the model has cost today. Click for the daily limit." hidden></button>
+    <span id="ws-sb-xr">OpenXR —</span>
+    <span class="right" id="ws-sb-saved">ready</span>
+  </footer>
+
+  <!-- ═══ First run ═══ -->
+  <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+    <div class="welcome-card">
+      <h2 id="welcome-title">Choose what your agent thinks with</h2>
+      <p>The body, memory and tools stay on this computer. The model that answers can be any of these, and you can switch later.</p>
+      <div class="welcome-providers" id="welcome-providers" role="group" aria-label="Model provider"></div>
+      <div class="welcome-row" id="welcome-key-row">
+        <label for="welcome-key">API key</label>
+        <input class="brain-input" id="welcome-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+        <a id="welcome-key-page" target="_blank" rel="noopener noreferrer">Get a key</a>
+      </div>
+      <div class="welcome-row" id="welcome-model-row">
+        <label for="welcome-model">Model</label>
+        <select class="brain-input" id="welcome-model"></select>
+      </div>
+      <p class="welcome-note" id="welcome-local" hidden>Uses Ollama and a model you have already downloaded with it. Nothing leaves this computer, but it needs a good GPU.</p>
+      <div class="welcome-feedback" id="welcome-feedback" role="status" aria-live="polite"></div>
+      <div class="welcome-actions">
+        <button type="button" class="welcome-quiet" id="welcome-later">Look around first</button>
+        <button type="button" class="welcome-quiet" id="welcome-more">Other providers</button>
+        <button type="button" class="ws-btn primary" id="welcome-connect">Connect</button>
+      </div>
+      <p class="welcome-note">Keys stay on this computer. The agent stops for the day after 3M tokens; Settings shows the running cost.</p>
+    </div>
+  </div>
+  <div class="tour" id="tour" role="status" hidden>
+    <div><b id="tour-title"></b><span id="tour-text"></span></div>
+    <span class="tour-count" id="tour-count"></span>
+    <button type="button" class="welcome-quiet" id="tour-skip">Skip</button>
+  </div>
+
+  <!-- ═══ Context Menu ═══ -->
+  <div class="ctx-menu" id="ctx-menu"></div>
+
+  <!-- ═══ Create Agent Modal ═══ -->
+  <div class="modal-backdrop" id="create-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">New agent</div>
+          <div class="modal-subtitle">Another body in the scene</div>
+        </div>
+        <button class="modal-close" id="create-modal-close" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field">
+          <label class="modal-label" for="create-name">Name</label>
+          <input class="modal-input" id="create-name" type="text" maxlength="80" placeholder="e.g. Nova, Echo, Sage..." autocomplete="off" />
+        </div>
+        <div class="modal-row">
+          <div class="modal-field">
+            <label class="modal-label" for="create-from">Starts out as</label>
+            <select class="modal-select" id="create-from"></select>
+          </div>
+          <div class="modal-field">
+            <label class="modal-label" for="create-voice">Voice</label>
+            <select class="modal-select" id="create-voice">
+              <option value="" selected>The same</option>
+              <option value="en-US-JennyNeural">Jenny</option>
+              <option value="en-US-GuyNeural">Guy</option>
+              <option value="en-US-AriaNeural">Aria</option>
+              <option value="en-GB-SoniaNeural">Sonia</option>
+              <option value="en-GB-RyanNeural">Ryan</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-field">
+          <div class="modal-hint">This makes another body with its own look, voice and conversations. The mind behind it, with its character and memory, is the one you already have.</div>
+          <div class="modal-hint create-error" id="create-error" role="alert"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn" id="create-modal-cancel">Cancel</button>
+        <button class="modal-btn modal-btn-primary" id="create-modal-submit">Create agent</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Settings Modal ═══ -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Settings</div>
+          <div class="modal-subtitle">What runs where, and how the scene looks</div>
+        </div>
+        <button class="modal-close" id="settings-close" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="settings-section compute-section">
+          <div class="compute-head">
+            <div class="settings-section-title">What's running</div>
+            <div class="compute-gpu" id="compute-gpu" hidden>
+              <span id="compute-gpu-name"></span>
+              <span class="compute-meter" aria-hidden="true"><i id="compute-gpu-bar"></i></span>
+              <span id="compute-gpu-memory"></span>
+            </div>
+          </div>
+          <div class="compute-row" id="compute-api">
+            <button class="compute-switch" id="compute-api-switch" role="switch" aria-checked="false" aria-labelledby="compute-api-label"><i></i></button>
+            <div class="compute-text">
+              <div class="compute-label" id="compute-api-label">API brain</div>
+              <div class="compute-detail" id="compute-api-detail">Checking…</div>
+            </div>
+          </div>
+          <div class="compute-row" id="compute-local">
+            <button class="compute-switch" id="compute-local-switch" role="switch" aria-checked="false" aria-labelledby="compute-local-label"><i></i></button>
+            <div class="compute-text">
+              <div class="compute-label" id="compute-local-label">Local model brain</div>
+              <div class="compute-detail" id="compute-local-detail">Checking…</div>
+              <div class="compute-loaded" id="compute-loaded"></div>
+            </div>
+          </div>
+          <div class="compute-row" id="compute-ardy">
+            <button class="compute-switch" id="compute-ardy-switch" role="switch" aria-checked="false" aria-labelledby="compute-ardy-label"><i></i></button>
+            <div class="compute-text">
+              <div class="compute-label" id="compute-ardy-label">ARDY body motion</div>
+              <div class="compute-detail" id="compute-ardy-detail">Checking…</div>
+            </div>
+          </div>
+          <div class="compute-feedback" id="compute-feedback" role="status" aria-live="polite"></div>
+        </div>
+        <div class="settings-section brain-section" id="brain-section">
+          <div class="brain-heading">
+            <div class="brain-title-wrap">
+              <div class="settings-section-title" style="margin-bottom:3px">Set up a brain</div>
+              <div class="brain-description">Identity, memory, tools and body stay the same whichever model answers.</div>
+            </div>
+            <div class="brain-live-pill"><span class="brain-live-dot"></span><span id="brain-active-label">Loading…</span></div>
+          </div>
+
+          <div class="brain-mode-switch" role="tablist" aria-label="Brain to set up">
+            <button class="brain-mode active" type="button" data-brain-mode="frontier" role="tab">API key<small>Claude, OpenAI and others</small></button>
+            <button class="brain-mode" type="button" data-brain-mode="local" role="tab">Local model<small>Ollama on this PC</small></button>
+            <button class="brain-mode" type="button" data-brain-mode="private" role="tab">Private GPU<small>Your own remote gateway</small></button>
+          </div>
+
+          <div id="brain-provider-picker" class="brain-hidden">
+            <div class="brain-provider-label"><span>Provider</span><span id="brain-provider-count"></span></div>
+            <div class="brain-provider-grid" id="brain-provider-grid"></div>
+          </div>
+
+          <div class="brain-connection-card">
+            <div class="brain-mode-note" id="brain-note-local"><span>Runs in Ollama on this PC. A large model and ARDY may not fit on the GPU together.</span></div>
+            <div class="brain-mode-note" id="brain-note-private"><span>Uses the inference gateway your Entity is already paired with.</span></div>
+            <div class="brain-mode-note visible" id="brain-note-frontier"><span id="brain-frontier-copy">Choose a provider and paste its key.</span></div>
+
+            <div class="brain-form-grid">
+              <div class="brain-field brain-hidden" id="brain-key-field">
+                <label for="brain-api-key">API key</label>
+                <div class="brain-input-wrap">
+                  <input class="brain-input has-toggle" id="brain-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key">
+                  <button class="brain-key-toggle" id="brain-key-toggle" type="button">Show</button>
+                </div>
+              </div>
+              <div class="brain-field" id="brain-model-field">
+                <label for="brain-model">Model</label>
+                <input class="brain-input" id="brain-model" type="text" list="brain-model-options" autocomplete="off" spellcheck="false" placeholder="Model ID">
+                <datalist id="brain-model-options"></datalist>
+              </div>
+            </div>
+
+            <details class="brain-advanced" id="brain-advanced">
+              <summary>Advanced: memory search and endpoint</summary>
+              <div class="brain-form-grid brain-hidden" id="brain-memory-fields">
+                <div class="brain-field">
+                  <label for="brain-embedding-mode">Long-term memory search</label>
+                  <select class="brain-input" id="brain-embedding-mode">
+                    <option value="auto">Automatic</option>
+                    <option value="provider">Same API</option>
+                    <option value="linked">OpenAI, with the saved key</option>
+                    <option value="local">Small model on this PC (0.3 GB)</option>
+                    <option value="none">Off</option>
+                    <option value="existing">Keep the previous route</option>
+                  </select>
+                </div>
+                <div class="brain-field" id="brain-embedding-model-field">
+                  <label for="brain-embedding-model">Embedding model</label>
+                  <input class="brain-input" id="brain-embedding-model" type="text" autocomplete="off" spellcheck="false" placeholder="Embedding model ID">
+                </div>
+              </div>
+              <div class="brain-field">
+                <label for="brain-base-url">OpenAI-compatible API base URL</label>
+                <input class="brain-input" id="brain-base-url" type="url" autocomplete="off" spellcheck="false" placeholder="Managed automatically">
+              </div>
+            </details>
+
+            <div class="brain-actions">
+              <div class="brain-security">The key stays on this PC and is never sent back to the browser.</div>
+              <button class="settings-btn-sm" id="brain-test" type="button">Test</button>
+              <button class="brain-save" id="brain-save" type="button">Use this brain</button>
+            </div>
+            <div class="brain-feedback" id="brain-feedback" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="settings-section" id="permission-section">
+          <div class="settings-section-title">What the agent may do on this computer</div>
+          <div class="settings-row">
+            <label class="settings-row-label" for="agent-approval">Commands, programs and messages</label>
+            <select class="settings-select" id="agent-approval">
+              <option value="ask">Ask me each time</option>
+              <option value="allow">Allow without asking</option>
+              <option value="never">Never</option>
+            </select>
+          </div>
+          <div class="agent-detail" id="agent-approval-detail"></div>
+          <div class="compute-loaded" id="agent-remembered"></div>
+          <div class="settings-row">
+            <span class="settings-row-label">Its own folder</span>
+            <span class="settings-row-value agent-folder" id="agent-folder"></span>
+          </div>
+        </div>
+        <div class="settings-section" id="base-section">
+          <div class="settings-section-title">Wallet and services on Base</div>
+          <div class="settings-row">
+            <label class="settings-row-label" for="base-on">The agent may use them</label>
+            <select class="settings-select" id="base-on"><option value="on">On</option><option value="off">Off</option></select>
+          </div>
+          <div id="base-more">
+            <div class="settings-row">
+              <span class="settings-row-label">Coinbase Wallet</span>
+              <span class="base-wallet-row"><span class="settings-row-value" id="base-wallet">–</span><button class="settings-btn-sm" id="base-connect" type="button">Connect</button></span>
+            </div>
+            <div class="agent-detail">All agents on this computer share it. You are asked here before anything is sent, signed or traded, and again in your wallet, unless you gave an agent a wallet there that spends by itself. Transactions cannot be undone, and swap and network fees may apply. The apps in it are made by others, not checked by Coinbase or by us. By connecting you agree to the <a href="https://wallet.coinbase.com/terms-of-service" target="_blank" rel="noopener noreferrer">Coinbase Wallet Terms</a>.</div>
+            <div class="agent-detail" id="base-services"></div>
+            <div class="agent-detail" id="base-builder" hidden></div>
+          </div>
+          <div class="compute-feedback" id="base-feedback" role="status" aria-live="polite"></div>
+        </div>
+        <div class="settings-section" id="usage-section">
+          <div class="settings-section-title">Model use</div>
+          <div id="agent-usage">
+            <div class="settings-row"><span class="settings-row-label">Today</span><span class="settings-row-value" id="agent-today">–</span></div>
+            <div class="settings-row"><span class="settings-row-label">Last 30 days</span><span class="settings-row-value" id="agent-month">–</span></div>
+            <div class="settings-row">
+              <label class="settings-row-label" for="agent-limit">Stop for the day after</label>
+              <select class="settings-select" id="agent-limit">
+                <option value="500000">500k tokens</option>
+                <option value="1000000">1M tokens</option>
+                <option value="3000000">3M tokens</option>
+                <option value="10000000">10M tokens</option>
+                <option value="30000000">30M tokens</option>
+                <option value="0">No limit</option>
+              </select>
+            </div>
+            <div class="agent-detail">Amounts are estimates from list prices. Your provider's bill is what counts.</div>
+          </div>
+          <div class="agent-detail" id="agent-usage-local" hidden>The model runs on hardware of your own, so there is nothing to pay per message.</div>
+          <div class="settings-row">
+            <label class="settings-row-label" for="agent-context">Conversation it keeps in mind</label>
+            <select class="settings-select" id="agent-context"></select>
+          </div>
+          <div class="agent-detail" id="agent-context-detail"></div>
+          <div class="settings-row">
+            <label class="settings-row-label" for="agent-thoughts">Moods and thoughts of its own</label>
+            <select class="settings-select" id="agent-thoughts">
+              <option value="active">Only while we are talking</option>
+              <option value="always">Always, and it may start things itself</option>
+              <option value="off">Off</option>
+            </select>
+          </div>
+          <div class="compute-feedback" id="agent-feedback" role="status" aria-live="polite"></div>
+        </div>
+        <div class="settings-section" id="voice-section">
+          <div class="settings-section-title">Voices</div>
+          <div class="settings-row">
+            <label class="settings-row-label" for="voice-key">Cartesia API key</label>
+            <span class="voice-key-row">
+              <input class="brain-input" id="voice-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk_car_…">
+              <button class="settings-btn-sm" id="voice-key-save">Save</button>
+              <button class="settings-btn-sm" id="voice-key-remove" hidden>Remove</button>
+            </span>
+          </div>
+          <div class="compute-feedback" id="voice-key-feedback" role="status" aria-live="polite"></div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-section-title">Appearance</div>
+          <div class="settings-row">
+            <span class="settings-row-label">Theme</span>
+            <select class="settings-select" id="settings-theme"><option value="dark" selected>Dark</option></select>
+          </div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-section-title">Environment</div>
+          <div class="settings-row">
+            <span class="settings-row-label">Preset</span>
+            <select class="settings-select" id="settings-env-preset">
+              <option value="default">Default</option>
+              <option value="workshop">Workshop</option>
+              <option value="cozy">Cozy</option>
+              <option value="nature">Nature</option>
+              <option value="space">Space</option>
+              <option value="party">Party</option>
+              <option value="focus">Focus</option>
+              <option value="night">Night</option>
+            </select>
+          </div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-section-title">Scene</div>
+          <div class="settings-row">
+            <span class="settings-row-label">Objects in scene</span>
+            <span class="settings-row-value" id="settings-obj-count">0</span>
+          </div>
+          <div class="settings-row">
+            <span class="settings-row-label">Clear objects</span>
+            <button class="settings-btn-sm" id="settings-clear-objects">Clear Objects</button>
+          </div>
+          <div class="settings-row">
+            <span class="settings-row-label">Clear drawings</span>
+            <button class="settings-btn-sm" id="settings-clear-drawings">Clear Drawings</button>
+          </div>
+          <div class="settings-row">
+            <span class="settings-row-label">Reset environment</span>
+            <button class="settings-btn-sm" id="settings-clear-env">Reset</button>
+          </div>
+          <div class="settings-row">
+            <span class="settings-row-label">Clear everything</span>
+            <button class="settings-btn-sm danger" id="settings-clear-all">Clear All</button>
+          </div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-section-title">About</div>
+          <div class="settings-about">
+            Version 0.1.0 · open source<br>
+            Agents with bodies, on your desktop and in your headset.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ Browse Shells Modal ═══ -->
+  <div class="modal-backdrop" id="browse-shells-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Agents</div>
+          <div class="modal-subtitle">Switch the agent in the scene</div>
+        </div>
+        <button class="modal-close" id="browse-shells-close" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M18.3 5.71a1 1 0 0 0-1.41 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="shell-browser-grid" id="shell-browser-grid">
+          <div class="shell-browser-empty">Loading shells...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "@workstation/cli",
+  "version": "1.0.0",
+  "description": "CLI for the workstation — init, dev, and manage spatial AI agents",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "workstation": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rimraf dist",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@workstation/core": "*",
+    "@workstation/runtime": "*",
+    "@workstation/gateway": "*"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["workstation", "spatial", "ai-agents"]
+}

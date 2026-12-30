@@ -1,0 +1,1753 @@
+{
+  "name": "Bistro · Street corner",
+  "description": "A European street corner and café at dusk. The Amazon Lumberyard Bistro, trimmed for the browser: walk in through the corner door.",
+  "model": "scene.glb",
+  "background": [0.05, 0.07, 0.13],
+  "sky": {
+    "top": [0.035, 0.06, 0.15],
+    "horizon": [0.42, 0.33, 0.38],
+    "ground": [0.05, 0.05, 0.07]
+  },
+  "exposure": 1.1,
+  "reflections": 0.2,
+  "hemisphere": {
+    "sky": [0.45, 0.58, 0.95],
+    "ground": [0.32, 0.24, 0.2],
+    "energy": 0.28
+  },
+  "lights": [
+    {
+      "name": "Dusk",
+      "type": "DirectionalLight3D",
+      "direction": [0.5, -0.72, 0.1],
+      "color": [0.62, 0.72, 1.0],
+      "energy": 2.6,
+      "shadow": true
+    },
+    {
+      "name": "Corner_Door",
+      "type": "OmniLight3D",
+      "position": [-13.8, 3.7, 10.2],
+      "color": [1, 0.72, 0.42],
+      "energy": 1.9,
+      "range": 6
+    },
+    {
+      "name": "Window_Tables",
+      "type": "OmniLight3D",
+      "position": [-10.9, 2.7, 6.2],
+      "color": [1, 0.72, 0.42],
+      "energy": 2.4,
+      "range": 6
+    },
+    {
+      "name": "Front_Tables",
+      "type": "OmniLight3D",
+      "position": [-8.4, 2.7, 14.4],
+      "color": [1, 0.72, 0.42],
+      "energy": 2.4,
+      "range": 6
+    },
+    {
+      "name": "Dining_Room",
+      "type": "OmniLight3D",
+      "position": [-7.4, 3.4, 9.6],
+      "color": [1, 0.72, 0.42],
+      "energy": 2.6,
+      "range": 8
+    },
+    {
+      "name": "Bar",
+      "type": "OmniLight3D",
+      "position": [-2.8, 2.9, 10.2],
+      "color": [1, 0.8, 0.55],
+      "energy": 2.4,
+      "range": 6
+    },
+    {
+      "name": "Terrace_West",
+      "type": "OmniLight3D",
+      "position": [-14.7, 3.9, 5.6],
+      "color": [1, 0.8, 0.55],
+      "energy": 1.8,
+      "range": 6
+    },
+    {
+      "name": "Terrace_South",
+      "type": "OmniLight3D",
+      "position": [-9.8, 3.7, 18.4],
+      "color": [1, 0.8, 0.55],
+      "energy": 1.9,
+      "range": 7
+    },
+    {
+      "name": "String_Lights",
+      "type": "OmniLight3D",
+      "position": [-16.6, 4.1, 16.0],
+      "color": [1, 0.86, 0.6],
+      "energy": 1.7,
+      "range": 8
+    },
+    {
+      "name": "Streetlight_North",
+      "type": "OmniLight3D",
+      "position": [-19.5, 4.0, 0.6],
+      "color": [1, 0.82, 0.58],
+      "energy": 2.6,
+      "range": 9
+    },
+    {
+      "name": "Streetlight_South",
+      "type": "OmniLight3D",
+      "position": [-12.7, 4.4, 22.1],
+      "color": [1, 0.82, 0.58],
+      "energy": 2.4,
+      "range": 9
+    }
+  ],
+  "spawn": {
+    "viewer": {
+      "position": [-17, 0.16, 11.5],
+      "yaw": -1.57
+    },
+    "agent": {
+      "position": [-14.0, 0.231, 11.2],
+      "yaw": -1.877
+    }
+  },
+  "anchors": [
+    {
+      "name": "Corner_Door",
+      "position": [-12.2, 1.3, 11.0]
+    },
+    {
+      "name": "Bar",
+      "position": [-3.6, 1.25, 9.6]
+    },
+    {
+      "name": "Bar_Stools",
+      "position": [-3.2, 0.9, 10.9]
+    },
+    {
+      "name": "Radiator",
+      "position": [-10.5, 0.8, 6.5]
+    },
+    {
+      "name": "Window_Table",
+      "position": [-9.2, 0.95, 5.6]
+    },
+    {
+      "name": "Dining_Table",
+      "position": [-7.6, 0.95, 10.4]
+    },
+    {
+      "name": "Terrace_Table",
+      "position": [-14.0, 0.85, 6.5]
+    },
+    {
+      "name": "Front_Terrace",
+      "position": [-8.7, 0.85, 16.6]
+    },
+    {
+      "name": "Vespa",
+      "position": [-15.9, 0.9, 12.5]
+    },
+    {
+      "name": "Menu_Stand",
+      "position": [-15.6, 0.8, 9.0]
+    },
+    {
+      "name": "Balcony",
+      "position": [-12.3, 6.0, 11.4]
+    }
+  ],
+  "credit": "Amazon Lumberyard Bistro, Open Research Content Archive (ORCA), 2017. http://developer.nvidia.com/orca/amazon-lumberyard-bistro",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Modified: cropped, simplified, textures resized, relit.",
+  "things": [
+    {
+      "id": "corner-entrance-door-of-the-bistro-1",
+      "name": "corner entrance door of the bistro",
+      "kind": "door",
+      "position": [-12.2, 0.25, 11.0],
+      "size": [1.2, 2.6, 1.6]
+    },
+    {
+      "id": "doormat-1",
+      "name": "doormat",
+      "kind": "decor",
+      "position": [-11.14, 0.39, 10.86],
+      "size": [1.57, 0.01, 1.91]
+    },
+    {
+      "id": "standing-coat-rack-1",
+      "name": "standing coat rack",
+      "kind": "furniture",
+      "position": [-11.88, 0.39, 9.65],
+      "size": [0.64, 2.01, 0.64]
+    },
+    {
+      "id": "menu-board-on-the-wall-1",
+      "name": "menu board on the wall",
+      "kind": "sign",
+      "position": [-12.68, 1.77, 9.77],
+      "size": [0.24, 0.67, 0.39]
+    },
+    {
+      "id": "round-shrub-1",
+      "name": "round shrub",
+      "kind": "plant",
+      "position": [-13.3, 0.54, 9.99],
+      "size": [1.06, 1.03, 1.01]
+    },
+    {
+      "id": "potted-shrub-1",
+      "name": "potted shrub",
+      "kind": "plant",
+      "position": [-13.31, 0.24, 9.99],
+      "size": [0.62, 0.47, 0.62]
+    },
+    {
+      "id": "radiator-1",
+      "name": "radiator",
+      "kind": "fixture",
+      "position": [-11.93, 0.4, 9.12],
+      "size": [0.58, 0.72, 1.0]
+    },
+    {
+      "id": "menu-board-on-the-wall-2",
+      "name": "menu board on the wall",
+      "kind": "sign",
+      "position": [-11.34, 1.77, 12.77],
+      "size": [0.24, 0.67, 0.39]
+    },
+    {
+      "id": "round-shrub-2",
+      "name": "round shrub",
+      "kind": "plant",
+      "position": [-11.88, 0.48, 13.16],
+      "size": [1.06, 1.03, 1.01]
+    },
+    {
+      "id": "potted-shrub-2",
+      "name": "potted shrub",
+      "kind": "plant",
+      "position": [-11.89, 0.24, 13.17],
+      "size": [0.62, 0.47, 0.62]
+    },
+    {
+      "id": "dining-chair-1",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-10.69, 0.4, 8.85],
+      "size": [0.73, 1.16, 0.73],
+      "seat": {
+        "height": 0.47,
+        "yaw": 2.53
+      }
+    },
+    {
+      "id": "dining-chair-2",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-11.28, 0.4, 8.55],
+      "size": [0.73, 1.16, 0.73],
+      "seat": {
+        "height": 0.47,
+        "yaw": 2.49
+      }
+    },
+    {
+      "id": "dining-chair-3",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-9.21, 0.4, 12.36],
+      "size": [0.67, 1.16, 0.72],
+      "seat": {
+        "height": 0.47,
+        "yaw": 1.22
+      }
+    },
+    {
+      "id": "terrace-chair-1",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-12.66, 0.24, 7.9],
+      "size": [0.69, 1.03, 0.75],
+      "seat": {
+        "height": 0.47,
+        "yaw": 2.73
+      }
+    },
+    {
+      "id": "dining-chair-4",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-9.48, 0.4, 12.96],
+      "size": [0.66, 1.16, 0.69],
+      "seat": {
+        "height": 0.47,
+        "yaw": 1.3
+      }
+    },
+    {
+      "id": "large-dining-table-1",
+      "name": "large dining table",
+      "kind": "table",
+      "position": [-10.65, 0.4, 8.1],
+      "size": [1.65, 0.84, 1.39],
+      "on": [
+        "cutlery",
+        "8 plates",
+        "8 wine glasses",
+        "4 water glasses",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "wall-lantern-1",
+      "name": "wall lantern",
+      "kind": "light",
+      "position": [-11.93, 2.35, 7.35],
+      "size": [0.3, 0.9, 0.3]
+    },
+    {
+      "id": "terrace-chair-2",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-10.1, 0.24, 14.19],
+      "size": [0.82, 1.03, 0.8],
+      "seat": {
+        "height": 0.47,
+        "yaw": 0.88
+      }
+    },
+    {
+      "id": "terrace-table-1",
+      "name": "terrace table",
+      "kind": "table",
+      "position": [-12.32, 0.25, 7.26],
+      "size": [1.22, 0.84, 1.22],
+      "on": [
+        "ashtray",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "large-dining-table-2",
+      "name": "large dining table",
+      "kind": "table",
+      "position": [-8.74, 0.4, 12.9],
+      "size": [1.27, 0.84, 1.64],
+      "on": [
+        "cutlery",
+        "8 plates",
+        "8 wine glasses",
+        "4 water glasses",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "dining-chair-5",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-10.01, 0.4, 7.69],
+      "size": [0.73, 1.16, 0.72],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.58
+      }
+    },
+    {
+      "id": "dining-chair-6",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-10.62, 0.4, 7.38],
+      "size": [0.71, 1.16, 0.67],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.33
+      }
+    },
+    {
+      "id": "wall-lantern-2",
+      "name": "wall lantern",
+      "kind": "light",
+      "position": [-9.37, 2.35, 14.06],
+      "size": [0.3, 0.9, 0.3]
+    },
+    {
+      "id": "chalkboard-menu-stand-1",
+      "name": "chalkboard menu stand",
+      "kind": "sign",
+      "position": [-15.58, 0.22, 9.0],
+      "size": [0.72, 1.0, 0.73]
+    },
+    {
+      "id": "dining-chair-7",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-7.87, 0.4, 11.02],
+      "size": [0.73, 1.16, 0.73],
+      "seat": {
+        "height": 0.47,
+        "yaw": 2.42
+      }
+    },
+    {
+      "id": "blue-vespa-scooter",
+      "name": "blue Vespa scooter",
+      "kind": "vehicle",
+      "position": [-15.88, 0.25, 12.51],
+      "size": [1.34, 1.29, 1.38]
+    },
+    {
+      "id": "terrace-table-2",
+      "name": "terrace table",
+      "kind": "table",
+      "position": [-9.43, 0.25, 14.45],
+      "size": [1.17, 0.84, 1.17],
+      "on": [
+        "ashtray",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "terrace-chair-3",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-11.98, 0.24, 6.62],
+      "size": [0.82, 1.03, 0.82],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.78
+      }
+    },
+    {
+      "id": "dining-chair-8",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-8.02, 0.4, 12.84],
+      "size": [0.71, 1.16, 0.73],
+      "seat": {
+        "height": 0.47,
+        "yaw": -2.06
+      }
+    },
+    {
+      "id": "terrace-chair-4",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-11.77, 0.24, 15.4],
+      "size": [0.67, 1.03, 0.6],
+      "seat": {
+        "height": 0.47,
+        "yaw": 1.7
+      }
+    },
+    {
+      "id": "ceiling-fan-1",
+      "name": "ceiling fan",
+      "kind": "fixture",
+      "position": [-7.57, 3.54, 11.08],
+      "size": [0.3, 0.67, 0.3]
+    },
+    {
+      "id": "small-dining-table-1",
+      "name": "small dining table",
+      "kind": "table",
+      "position": [-7.54, 0.4, 10.41],
+      "size": [1.26, 0.84, 1.17],
+      "on": [
+        "cutlery",
+        "4 plates",
+        "4 wine glasses",
+        "2 water glasses",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "dining-chair-9",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-8.22, 0.4, 13.46],
+      "size": [0.65, 1.16, 0.68],
+      "seat": {
+        "height": 0.47,
+        "yaw": -1.8
+      }
+    },
+    {
+      "id": "street-lamp-1",
+      "name": "street lamp",
+      "kind": "light",
+      "position": [-15.3, 0.21, 7.86],
+      "size": [0.88, 4.59, 1.07]
+    },
+    {
+      "id": "terrace-chair-5",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-14.46, 0.24, 7.06],
+      "size": [0.75, 1.03, 0.79],
+      "seat": {
+        "height": 0.47,
+        "yaw": 2.61
+      }
+    },
+    {
+      "id": "radiator-2",
+      "name": "radiator",
+      "kind": "fixture",
+      "position": [-10.54, 0.4, 6.51],
+      "size": [0.58, 0.72, 1.0]
+    },
+    {
+      "id": "terrace-table-3",
+      "name": "terrace table",
+      "kind": "table",
+      "position": [-11.09, 0.25, 15.71],
+      "size": [1.17, 0.84, 1.17],
+      "on": [
+        "ashtray",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "chalkboard-menu-stand-2",
+      "name": "chalkboard menu stand",
+      "kind": "sign",
+      "position": [-14.6, 0.22, 15.14],
+      "size": [0.74, 1.0, 0.69]
+    },
+    {
+      "id": "dining-chair-10",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-7.21, 0.4, 9.86],
+      "size": [0.72, 1.16, 0.68],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.38
+      }
+    },
+    {
+      "id": "terrace-table-4",
+      "name": "terrace table",
+      "kind": "table",
+      "position": [-14.02, 0.25, 6.49],
+      "size": [1.26, 0.84, 1.26],
+      "on": [
+        "ashtray",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "terrace-chair-6",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-8.76, 0.24, 14.78],
+      "size": [0.74, 1.03, 0.68],
+      "seat": {
+        "height": 0.47,
+        "yaw": -1.19
+      }
+    },
+    {
+      "id": "terrace-chair-7",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-10.41, 0.24, 15.97],
+      "size": [0.82, 1.03, 0.81],
+      "seat": {
+        "height": 0.47,
+        "yaw": -2.31
+      }
+    },
+    {
+      "id": "street-barrier-1",
+      "name": "street barrier",
+      "kind": "street",
+      "position": [-11.63, 0.24, 16.22],
+      "size": [2.05, 1.24, 0.99]
+    },
+    {
+      "id": "terrace-chair-8",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-13.59, 0.24, 5.92],
+      "size": [0.82, 1.03, 0.81],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.82
+      }
+    },
+    {
+      "id": "potted-shrub-3",
+      "name": "potted shrub",
+      "kind": "plant",
+      "position": [-12.69, 0.24, 16.32],
+      "size": [0.53, 0.4, 0.53]
+    },
+    {
+      "id": "dining-chair-11",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-9.3, 0.4, 6.36],
+      "size": [0.71, 1.16, 0.67],
+      "seat": {
+        "height": 0.47,
+        "yaw": 2.84
+      }
+    },
+    {
+      "id": "round-shrub-3",
+      "name": "round shrub",
+      "kind": "plant",
+      "position": [-12.67, 0.49, 16.34],
+      "size": [0.75, 0.74, 0.74]
+    },
+    {
+      "id": "dining-chair-12",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-9.87, 0.4, 6.0],
+      "size": [0.73, 1.16, 0.73],
+      "seat": {
+        "height": 0.47,
+        "yaw": 2.47
+      }
+    },
+    {
+      "id": "dining-chair-13",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-6.39, 0.4, 11.96],
+      "size": [0.65, 1.16, 0.63],
+      "seat": {
+        "height": 0.47,
+        "yaw": 3.0
+      }
+    },
+    {
+      "id": "terrace-chair-9",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-11.38, 0.24, 5.32],
+      "size": [0.71, 1.03, 0.77],
+      "seat": {
+        "height": 0.47,
+        "yaw": 2.68
+      }
+    },
+    {
+      "id": "street-lamp-2",
+      "name": "street lamp",
+      "kind": "light",
+      "position": [-13.07, 0.21, 16.69],
+      "size": [1.18, 4.59, 0.71]
+    },
+    {
+      "id": "terrace-chair-10",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-9.47, 0.24, 16.35],
+      "size": [0.68, 1.03, 0.62],
+      "seat": {
+        "height": 0.47,
+        "yaw": 1.37
+      }
+    },
+    {
+      "id": "small-dining-table-2",
+      "name": "small dining table",
+      "kind": "table",
+      "position": [-6.07, 0.4, 11.18],
+      "size": [1.26, 0.84, 1.17],
+      "on": [
+        "cutlery",
+        "4 plates",
+        "4 wine glasses",
+        "2 water glasses",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "dining-chair-14",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-6.46, 0.4, 13.43],
+      "size": [0.69, 1.16, 0.72],
+      "seat": {
+        "height": 0.47,
+        "yaw": 1.17
+      }
+    },
+    {
+      "id": "large-dining-table-3",
+      "name": "large dining table",
+      "kind": "table",
+      "position": [-9.24, 0.4, 5.56],
+      "size": [1.65, 0.84, 1.39],
+      "on": [
+        "cutlery",
+        "8 plates",
+        "8 wine glasses",
+        "4 water glasses",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "dining-chair-15",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-6.67, 0.4, 14.06],
+      "size": [0.65, 1.16, 0.68],
+      "seat": {
+        "height": 0.47,
+        "yaw": 1.35
+      }
+    },
+    {
+      "id": "potted-shrub-4",
+      "name": "potted shrub",
+      "kind": "plant",
+      "position": [-10.78, 0.24, 17.05],
+      "size": [0.53, 0.4, 0.53]
+    },
+    {
+      "id": "round-shrub-4",
+      "name": "round shrub",
+      "kind": "plant",
+      "position": [-10.77, 0.49, 17.07],
+      "size": [0.75, 0.74, 0.74]
+    },
+    {
+      "id": "dining-chair-16",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-5.73, 0.4, 10.61],
+      "size": [0.73, 1.16, 0.73],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.61
+      }
+    },
+    {
+      "id": "wall-lantern-3",
+      "name": "wall lantern",
+      "kind": "light",
+      "position": [-10.59, 2.35, 4.85],
+      "size": [0.3, 0.9, 0.3]
+    },
+    {
+      "id": "terrace-table-5",
+      "name": "terrace table",
+      "kind": "table",
+      "position": [-11.04, 0.25, 4.69],
+      "size": [1.22, 0.84, 1.22],
+      "on": [
+        "ashtray",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "terrace-chair-11",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-7.32, 0.24, 15.34],
+      "size": [0.78, 1.03, 0.74],
+      "seat": {
+        "height": 0.47,
+        "yaw": 1.07
+      }
+    },
+    {
+      "id": "street-barrier-2",
+      "name": "street barrier",
+      "kind": "street",
+      "position": [-9.64, 0.24, 17.02],
+      "size": [2.05, 1.24, 0.99]
+    },
+    {
+      "id": "terrace-table-6",
+      "name": "terrace table",
+      "kind": "table",
+      "position": [-8.8, 0.25, 16.63],
+      "size": [1.17, 0.84, 1.17],
+      "on": [
+        "ashtray",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "large-dining-table-4",
+      "name": "large dining table",
+      "kind": "table",
+      "position": [-5.95, 0.4, 13.99],
+      "size": [1.27, 0.84, 1.64],
+      "on": [
+        "cutlery",
+        "8 plates",
+        "8 wine glasses",
+        "4 water glasses",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "dining-chair-17",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-9.22, 0.4, 4.84],
+      "size": [0.72, 1.16, 0.67],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.35
+      }
+    },
+    {
+      "id": "dining-chair-18",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-8.62, 0.4, 5.12],
+      "size": [0.73, 1.16, 0.72],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.59
+      }
+    },
+    {
+      "id": "wall-lantern-4",
+      "name": "wall lantern",
+      "kind": "light",
+      "position": [-6.49, 2.35, 15.2],
+      "size": [0.3, 0.9, 0.3]
+    },
+    {
+      "id": "terrace-chair-12",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-8.12, 0.24, 16.89],
+      "size": [0.81, 1.03, 0.82],
+      "seat": {
+        "height": 0.47,
+        "yaw": -2.39
+      }
+    },
+    {
+      "id": "terrace-table-7",
+      "name": "terrace table",
+      "kind": "table",
+      "position": [-6.64, 0.25, 15.61],
+      "size": [1.17, 0.84, 1.17],
+      "on": [
+        "ashtray",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "terrace-chair-13",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-10.71, 0.24, 4.05],
+      "size": [0.82, 1.03, 0.82],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.8
+      }
+    },
+    {
+      "id": "dining-chair-19",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-4.91, 0.4, 12.61],
+      "size": [0.71, 1.16, 0.67],
+      "seat": {
+        "height": 0.47,
+        "yaw": 2.82
+      }
+    },
+    {
+      "id": "bar-stool-1",
+      "name": "bar stool",
+      "kind": "seat",
+      "position": [-4.88, 0.51, 9.22],
+      "size": [0.54, 1.09, 0.51],
+      "seat": {
+        "height": 0.75,
+        "yaw": 2.07
+      }
+    },
+    {
+      "id": "dining-chair-20",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-5.23, 0.4, 13.93],
+      "size": [0.66, 1.16, 0.7],
+      "seat": {
+        "height": 0.47,
+        "yaw": -1.86
+      }
+    },
+    {
+      "id": "dining-chair-21",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-5.48, 0.4, 14.54],
+      "size": [0.7, 1.16, 0.73],
+      "seat": {
+        "height": 0.47,
+        "yaw": -2.0
+      }
+    },
+    {
+      "id": "bar-stool-2",
+      "name": "bar stool",
+      "kind": "seat",
+      "position": [-5.09, 0.51, 8.17],
+      "size": [0.46, 1.09, 0.43],
+      "seat": {
+        "height": 0.75,
+        "yaw": 0.83
+      }
+    },
+    {
+      "id": "small-dining-table-3",
+      "name": "small dining table",
+      "kind": "table",
+      "position": [-4.59, 0.4, 12.0],
+      "size": [1.26, 0.84, 1.17],
+      "on": [
+        "cutlery",
+        "4 plates",
+        "4 wine glasses",
+        "2 water glasses",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "potted-shrub-5",
+      "name": "potted shrub",
+      "kind": "plant",
+      "position": [-8.77, 0.24, 17.89],
+      "size": [0.53, 0.4, 0.53]
+    },
+    {
+      "id": "round-shrub-5",
+      "name": "round shrub",
+      "kind": "plant",
+      "position": [-8.76, 0.49, 17.89],
+      "size": [0.76, 0.74, 0.73]
+    },
+    {
+      "id": "ceiling-fan-2",
+      "name": "ceiling fan",
+      "kind": "fixture",
+      "position": [-4.57, 3.54, 12.94],
+      "size": [0.3, 0.67, 0.3]
+    },
+    {
+      "id": "bar-trolley-with-bottles-1",
+      "name": "bar trolley with bottles",
+      "kind": "furniture",
+      "position": [-7.5, 0.4, 4.73],
+      "size": [1.46, 1.33, 1.16]
+    },
+    {
+      "id": "terrace-chair-14",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-5.97, 0.24, 15.89],
+      "size": [0.71, 1.03, 0.64],
+      "seat": {
+        "height": 0.47,
+        "yaw": -1.84
+      }
+    },
+    {
+      "id": "dining-chair-22",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-4.24, 0.39, 11.44],
+      "size": [0.72, 1.17, 0.66],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.32
+      }
+    },
+    {
+      "id": "radiator-3",
+      "name": "radiator",
+      "kind": "fixture",
+      "position": [-8.53, 0.4, 3.87],
+      "size": [1.0, 0.72, 0.58]
+    },
+    {
+      "id": "jar-of-sweets-1",
+      "name": "jar of sweets",
+      "kind": "food",
+      "position": [-4.29, 1.7, 9.02],
+      "size": [0.23, 0.22, 0.22]
+    },
+    {
+      "id": "bar-stool-3",
+      "name": "bar stool",
+      "kind": "seat",
+      "position": [-3.99, 0.51, 9.92],
+      "size": [0.44, 1.09, 0.48],
+      "seat": {
+        "height": 0.75,
+        "yaw": 2.57
+      }
+    },
+    {
+      "id": "painting-1",
+      "name": "painting",
+      "kind": "decor",
+      "position": [-7.82, 1.94, 4.06],
+      "size": [1.16, 0.87, 0.64]
+    },
+    {
+      "id": "street-barrier-3",
+      "name": "street barrier",
+      "kind": "street",
+      "position": [-7.64, 0.24, 17.84],
+      "size": [2.05, 1.24, 0.99]
+    },
+    {
+      "id": "jar-of-sweets-2",
+      "name": "jar of sweets",
+      "kind": "food",
+      "position": [-4.06, 1.7, 9.12],
+      "size": [0.22, 0.32, 0.23]
+    },
+    {
+      "id": "jar-of-sweets-3",
+      "name": "jar of sweets",
+      "kind": "food",
+      "position": [-4.06, 1.7, 8.88],
+      "size": [0.23, 0.32, 0.22]
+    },
+    {
+      "id": "terrace-chair-15",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-6.75, 0.24, 17.52],
+      "size": [0.68, 1.03, 0.62],
+      "seat": {
+        "height": 0.47,
+        "yaw": 1.37
+      }
+    },
+    {
+      "id": "terrace-chair-16",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-9.96, 0.24, 2.77],
+      "size": [0.68, 1.03, 0.74],
+      "seat": {
+        "height": 0.47,
+        "yaw": 2.75
+      }
+    },
+    {
+      "id": "wine-cooler-1",
+      "name": "wine cooler",
+      "kind": "furniture",
+      "position": [-4.45, 0.52, 6.59],
+      "size": [0.39, 1.18, 0.3]
+    },
+    {
+      "id": "bar-stool-4",
+      "name": "bar stool",
+      "kind": "seat",
+      "position": [-3.09, 0.51, 10.4],
+      "size": [0.54, 1.09, 0.55],
+      "seat": {
+        "height": 0.75,
+        "yaw": 2.63
+      }
+    },
+    {
+      "id": "dining-chair-23",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-3.38, 0.4, 13.42],
+      "size": [0.69, 1.16, 0.65],
+      "seat": {
+        "height": 0.47,
+        "yaw": 2.89
+      }
+    },
+    {
+      "id": "terrace-table-8",
+      "name": "terrace table",
+      "kind": "table",
+      "position": [-6.08, 0.25, 17.8],
+      "size": [1.17, 0.84, 1.17],
+      "on": [
+        "ashtray",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "dining-chair-24",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-3.65, 0.4, 14.54],
+      "size": [0.69, 1.16, 0.72],
+      "seat": {
+        "height": 0.47,
+        "yaw": 1.16
+      }
+    },
+    {
+      "id": "dining-chair-25",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-3.91, 0.4, 15.17],
+      "size": [0.65, 1.16, 0.69],
+      "seat": {
+        "height": 0.47,
+        "yaw": 1.32
+      }
+    },
+    {
+      "id": "small-dining-table-4",
+      "name": "small dining table",
+      "kind": "table",
+      "position": [-3.07, 0.4, 12.83],
+      "size": [1.26, 0.84, 1.17],
+      "on": [
+        "cutlery",
+        "4 plates",
+        "4 wine glasses",
+        "2 water glasses",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "painting-2",
+      "name": "painting",
+      "kind": "decor",
+      "position": [-3.82, 2.31, 6.9],
+      "size": [0.6, 0.39, 0.33]
+    },
+    {
+      "id": "street-lamp-3",
+      "name": "street lamp",
+      "kind": "light",
+      "position": [-20.6, 0.21, 14.14],
+      "size": [0.64, 4.59, 1.2]
+    },
+    {
+      "id": "terrace-table-9",
+      "name": "terrace table",
+      "kind": "table",
+      "position": [-9.62, 0.25, 2.13],
+      "size": [1.22, 0.84, 1.22],
+      "on": [
+        "ashtray",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "terrace-chair-17",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-4.6, 0.24, 16.51],
+      "size": [0.82, 1.03, 0.79],
+      "seat": {
+        "height": 0.47,
+        "yaw": 0.92
+      }
+    },
+    {
+      "id": "beer-tap-1",
+      "name": "beer tap",
+      "kind": "appliance",
+      "position": [-2.82, 1.71, 9.74],
+      "size": [0.7, 0.59, 0.64]
+    },
+    {
+      "id": "round-shrub-6",
+      "name": "round shrub",
+      "kind": "plant",
+      "position": [-6.78, 0.5, 18.67],
+      "size": [0.74, 0.74, 0.75]
+    },
+    {
+      "id": "potted-shrub-6",
+      "name": "potted shrub",
+      "kind": "plant",
+      "position": [-6.76, 0.24, 18.67],
+      "size": [0.53, 0.4, 0.53]
+    },
+    {
+      "id": "dining-chair-26",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-2.59, 0.4, 12.21],
+      "size": [0.73, 1.16, 0.73],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.96
+      }
+    },
+    {
+      "id": "bar-counter",
+      "name": "bar counter",
+      "kind": "furniture",
+      "position": [-2.4, 0.52, 9.9],
+      "size": [4.4, 1.2, 2.8],
+      "on": [
+        "16 beer glasses",
+        "12 bottles",
+        "7 wine glasses",
+        "3 water glasses",
+        "3 napkin holders",
+        "cutlery"
+      ]
+    },
+    {
+      "id": "terrace-chair-18",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-5.4, 0.24, 18.07],
+      "size": [0.82, 1.03, 0.81],
+      "seat": {
+        "height": 0.47,
+        "yaw": -2.27
+      }
+    },
+    {
+      "id": "large-dining-table-5",
+      "name": "large dining table",
+      "kind": "table",
+      "position": [-3.18, 0.4, 15.08],
+      "size": [1.27, 0.84, 1.64],
+      "on": [
+        "cutlery",
+        "8 plates",
+        "8 wine glasses",
+        "4 water glasses",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "bar-stool-5",
+      "name": "bar stool",
+      "kind": "seat",
+      "position": [-2.19, 0.51, 10.89],
+      "size": [0.47, 1.09, 0.51],
+      "seat": {
+        "height": 0.75,
+        "yaw": 2.59
+      }
+    },
+    {
+      "id": "beer-tap-2",
+      "name": "beer tap",
+      "kind": "appliance",
+      "position": [-2.2, 1.71, 10.08],
+      "size": [0.7, 0.59, 0.64]
+    },
+    {
+      "id": "painting-3",
+      "name": "painting",
+      "kind": "decor",
+      "position": [-4.25, 2.08, 4.88],
+      "size": [0.61, 0.83, 1.11]
+    },
+    {
+      "id": "terrace-chair-19",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-9.29, 0.24, 1.49],
+      "size": [0.81, 1.03, 0.82],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.72
+      }
+    },
+    {
+      "id": "wall-lantern-5",
+      "name": "wall lantern",
+      "kind": "light",
+      "position": [-3.66, 2.34, 16.33],
+      "size": [0.3, 0.9, 0.3]
+    },
+    {
+      "id": "terrace-table-10",
+      "name": "terrace table",
+      "kind": "table",
+      "position": [-3.92, 0.25, 16.78],
+      "size": [1.17, 0.84, 1.17],
+      "on": [
+        "ashtray",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "street-barrier-4",
+      "name": "street barrier",
+      "kind": "street",
+      "position": [-5.64, 0.24, 18.65],
+      "size": [2.05, 1.24, 0.99]
+    },
+    {
+      "id": "painting-4",
+      "name": "painting",
+      "kind": "decor",
+      "position": [-5.9, 1.79, 3.09],
+      "size": [0.16, 0.39, 0.28]
+    },
+    {
+      "id": "dining-chair-27",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-2.46, 0.4, 15.02],
+      "size": [0.66, 1.16, 0.7],
+      "seat": {
+        "height": 0.47,
+        "yaw": -1.86
+      }
+    },
+    {
+      "id": "dining-chair-28",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-2.68, 0.4, 15.64],
+      "size": [0.72, 1.16, 0.73],
+      "seat": {
+        "height": 0.47,
+        "yaw": -2.11
+      }
+    },
+    {
+      "id": "dining-chair-29",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-1.93, 0.4, 14.22],
+      "size": [0.73, 1.16, 0.72],
+      "seat": {
+        "height": 0.47,
+        "yaw": 2.6
+      }
+    },
+    {
+      "id": "terrace-chair-20",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-3.25, 0.24, 17.05],
+      "size": [0.72, 1.03, 0.65],
+      "seat": {
+        "height": 0.47,
+        "yaw": -1.88
+      }
+    },
+    {
+      "id": "bar-stool-6",
+      "name": "bar stool",
+      "kind": "seat",
+      "position": [-1.27, 0.51, 11.37],
+      "size": [0.54, 1.09, 0.55],
+      "seat": {
+        "height": 0.75,
+        "yaw": 2.62
+      }
+    },
+    {
+      "id": "dining-chair-30",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-1.32, 0.4, 13.08],
+      "size": [0.73, 1.16, 0.71],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.52
+      }
+    },
+    {
+      "id": "cash-register",
+      "name": "cash register",
+      "kind": "appliance",
+      "position": [-0.99, 1.7, 10.76],
+      "size": [0.67, 0.58, 0.6]
+    },
+    {
+      "id": "large-dining-table-6",
+      "name": "large dining table",
+      "kind": "table",
+      "position": [-1.33, 0.4, 13.8],
+      "size": [1.65, 0.84, 1.38],
+      "on": [
+        "cutlery",
+        "8 plates",
+        "8 wine glasses",
+        "4 water glasses",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "terrace-chair-21",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-3.97, 0.24, 18.64],
+      "size": [0.67, 1.03, 0.6],
+      "seat": {
+        "height": 0.47,
+        "yaw": 1.7
+      }
+    },
+    {
+      "id": "street-lamp-4",
+      "name": "street lamp",
+      "kind": "light",
+      "position": [-12.72, 0.21, 22.1],
+      "size": [1.19, 4.59, 0.68]
+    },
+    {
+      "id": "round-shrub-7",
+      "name": "round shrub",
+      "kind": "plant",
+      "position": [-4.78, 0.5, 19.5],
+      "size": [0.73, 0.74, 0.76]
+    },
+    {
+      "id": "potted-shrub-7",
+      "name": "potted shrub",
+      "kind": "plant",
+      "position": [-4.78, 0.24, 19.5],
+      "size": [0.53, 0.4, 0.53]
+    },
+    {
+      "id": "wall-coat-hooks-1",
+      "name": "wall coat hooks",
+      "kind": "fixture",
+      "position": [-5.21, 2.03, 2.1],
+      "size": [0.49, 0.45, 0.66]
+    },
+    {
+      "id": "dining-chair-31",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-1.35, 0.4, 14.52],
+      "size": [0.72, 1.16, 0.68],
+      "seat": {
+        "height": 0.47,
+        "yaw": 2.76
+      }
+    },
+    {
+      "id": "radiator-4",
+      "name": "radiator",
+      "kind": "fixture",
+      "position": [-1.62, 0.4, 15.47],
+      "size": [0.58, 0.72, 1.0]
+    },
+    {
+      "id": "painting-5",
+      "name": "painting",
+      "kind": "decor",
+      "position": [-1.21, 1.93, 15.0],
+      "size": [0.65, 0.87, 1.17]
+    },
+    {
+      "id": "dining-chair-32",
+      "name": "dining chair",
+      "kind": "seat",
+      "position": [-0.74, 0.4, 13.38],
+      "size": [0.73, 1.16, 0.72],
+      "seat": {
+        "height": 0.47,
+        "yaw": -0.58
+      }
+    },
+    {
+      "id": "jar-of-sweets-4",
+      "name": "jar of sweets",
+      "kind": "food",
+      "position": [-0.46, 1.7, 11.1],
+      "size": [0.23, 0.22, 0.22]
+    },
+    {
+      "id": "bar-stool-7",
+      "name": "bar stool",
+      "kind": "seat",
+      "position": [-0.42, 0.51, 11.83],
+      "size": [0.49, 1.09, 0.53],
+      "seat": {
+        "height": 0.75,
+        "yaw": 3.11
+      }
+    },
+    {
+      "id": "electric-box-1",
+      "name": "electric box",
+      "kind": "street",
+      "position": [-18.47, 0.25, 20.74],
+      "size": [0.26, 1.14, 0.26]
+    },
+    {
+      "id": "terrace-table-11",
+      "name": "terrace table",
+      "kind": "table",
+      "position": [-3.29, 0.25, 18.95],
+      "size": [1.17, 0.84, 1.17],
+      "on": [
+        "ashtray",
+        "napkin holder",
+        "bottle"
+      ]
+    },
+    {
+      "id": "painting-6",
+      "name": "painting",
+      "kind": "decor",
+      "position": [-3.23, 1.79, 3.1],
+      "size": [0.16, 0.39, 0.28]
+    },
+    {
+      "id": "bollard-1",
+      "name": "bollard",
+      "kind": "street",
+      "position": [-10.19, 0.22, -0.74],
+      "size": [0.73, 0.61, 0.73]
+    },
+    {
+      "id": "street-barrier-5",
+      "name": "street barrier",
+      "kind": "street",
+      "position": [-3.65, 0.24, 19.45],
+      "size": [2.05, 1.24, 0.99]
+    },
+    {
+      "id": "wall-coat-hooks-2",
+      "name": "wall coat hooks",
+      "kind": "fixture",
+      "position": [-4.83, 2.03, 1.41],
+      "size": [0.49, 0.45, 0.66]
+    },
+    {
+      "id": "painting-7",
+      "name": "painting",
+      "kind": "decor",
+      "position": [-0.09, 1.98, 12.95],
+      "size": [0.69, 0.79, 1.19]
+    },
+    {
+      "id": "terrace-chair-22",
+      "name": "terrace chair",
+      "kind": "seat",
+      "position": [-2.61, 0.24, 19.21],
+      "size": [0.82, 1.03, 0.82],
+      "seat": {
+        "height": 0.47,
+        "yaw": -2.36
+      }
+    },
+    {
+      "id": "bollard-2",
+      "name": "bollard",
+      "kind": "street",
+      "position": [-11.27, 0.22, -1.74],
+      "size": [0.73, 0.61, 0.73]
+    },
+    {
+      "id": "radiator-5",
+      "name": "radiator",
+      "kind": "fixture",
+      "position": [-3.55, 0.4, 1.28],
+      "size": [0.99, 0.72, 0.59]
+    },
+    {
+      "id": "potted-shrub-8",
+      "name": "potted shrub",
+      "kind": "plant",
+      "position": [-2.97, 0.24, 20.25],
+      "size": [0.53, 0.4, 0.53]
+    },
+    {
+      "id": "round-shrub-8",
+      "name": "round shrub",
+      "kind": "plant",
+      "position": [-2.95, 0.5, 20.24],
+      "size": [0.74, 0.74, 0.75]
+    },
+    {
+      "id": "painting-8",
+      "name": "painting",
+      "kind": "decor",
+      "position": [-3.48, 1.86, 1.18],
+      "size": [0.87, 1.46, 0.52]
+    },
+    {
+      "id": "radiator-6",
+      "name": "radiator",
+      "kind": "fixture",
+      "position": [1.0, 0.52, 10.55],
+      "size": [0.58, 0.72, 1.0]
+    },
+    {
+      "id": "electric-box-2",
+      "name": "electric box",
+      "kind": "street",
+      "position": [-19.68, 0.25, 0.5],
+      "size": [0.26, 1.14, 0.26]
+    },
+    {
+      "id": "painting-9",
+      "name": "painting",
+      "kind": "decor",
+      "position": [1.12, 1.94, 10.55],
+      "size": [0.61, 0.82, 1.1]
+    },
+    {
+      "id": "street-lamp-5",
+      "name": "street lamp",
+      "kind": "light",
+      "position": [-3.15, 0.21, 20.72],
+      "size": [1.2, 4.59, 0.65]
+    },
+    {
+      "id": "electric-box-3",
+      "name": "electric box",
+      "kind": "street",
+      "position": [-11.61, 0.25, 24.21],
+      "size": [0.26, 1.14, 0.23]
+    },
+    {
+      "id": "round-shrub-9",
+      "name": "round shrub",
+      "kind": "plant",
+      "position": [-0.73, 0.48, 17.95],
+      "size": [1.06, 1.03, 1.01]
+    },
+    {
+      "id": "potted-shrub-9",
+      "name": "potted shrub",
+      "kind": "plant",
+      "position": [-0.69, 0.24, 17.97],
+      "size": [0.66, 0.5, 0.66]
+    },
+    {
+      "id": "electric-box-4",
+      "name": "electric box",
+      "kind": "street",
+      "position": [-1.1, 0.25, 20.72],
+      "size": [0.23, 1.14, 0.26]
+    },
+    {
+      "id": "bollard-3",
+      "name": "bollard",
+      "kind": "street",
+      "position": [-1.98, 0.22, 22.92],
+      "size": [0.66, 0.61, 0.66]
+    },
+    {
+      "id": "bollard-4",
+      "name": "bollard",
+      "kind": "street",
+      "position": [-2.47, 0.22, 24.3],
+      "size": [0.66, 0.61, 0.66]
+    },
+    {
+      "id": "traffic-sign-1",
+      "name": "traffic sign",
+      "kind": "sign",
+      "position": [-2.93, 3.92, 26.54],
+      "size": [0.24, 3.0, 0.64]
+    },
+    {
+      "id": "street-lamp-6",
+      "name": "street lamp",
+      "kind": "light",
+      "position": [-7.21, 0.21, -9.19],
+      "size": [0.9, 4.59, 1.06]
+    },
+    {
+      "id": "trash-can-1",
+      "name": "trash can",
+      "kind": "street",
+      "position": [-9.42, 0.23, -10.1],
+      "size": [1.14, 1.27, 1.17]
+    },
+    {
+      "id": "trash-can-2",
+      "name": "trash can",
+      "kind": "street",
+      "position": [-8.75, 0.23, -10.75],
+      "size": [0.88, 1.39, 1.04]
+    },
+    {
+      "id": "traffic-sign-2",
+      "name": "traffic sign",
+      "kind": "sign",
+      "position": [9.22, 3.69, 24.88],
+      "size": [0.24, 3.0, 0.64]
+    },
+    {
+      "id": "street-lamp-7",
+      "name": "street lamp",
+      "kind": "light",
+      "position": [-31.77, 0.21, -6.17],
+      "size": [0.98, 4.59, 0.99]
+    }
+  ],
+  "areas": [
+    {
+      "name": "inside the bistro",
+      "polygon": [
+        [-12.3, 10.9],
+        [-12.1, 9],
+        [-10.9, 6],
+        [-9, 3.4],
+        [-4, 0.9],
+        [2, 1],
+        [2, 17],
+        [-1.4, 16.2],
+        [-6, 14.7],
+        [-10.4, 13],
+        [-11.7, 12.3]
+      ]
+    },
+    {
+      "name": "on the bistro terrace",
+      "polygon": [
+        [-15.8, 8.6],
+        [-13.2, 2],
+        [-9.4, 0],
+        [-4, 0.9],
+        [-9, 3.4],
+        [-12.3, 10.9],
+        [-11.7, 12.3],
+        [-1.4, 16.2],
+        [-1.4, 20],
+        [-5, 20],
+        [-13.5, 16.4],
+        [-14.4, 12.5]
+      ]
+    }
+  ],
+  "setting": "A European street corner at dusk, with a green-fronted bistro on the corner."
+}

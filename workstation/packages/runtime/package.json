@@ -1,0 +1,25 @@
+{
+  "name": "@workstation/runtime",
+  "version": "1.0.0",
+  "description": "Shell runtime for the workstation — loads shells, manages voice and memory",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rimraf dist",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@workstation/core": "*",
+    "https-proxy-agent": "^7.0.6",
+    "msedge-tts": "^2.1.1",
+    "yaml": "^2.9.1"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "workstation",
+    "spatial",
+    "ai-agents"
+  ]
+}
